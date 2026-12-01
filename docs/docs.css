@@ -304,11 +304,13 @@ a {
 /* Docs links are blue: AA in light (5.2:1), a lighter blue on dark surfaces */
 :root {
   --docs-link: #0069db;
+  --docs-link-contrast: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --docs-link: #6cb4ff;
+    --docs-link-contrast: #0b1a2e;
   }
 }
 

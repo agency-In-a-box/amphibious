@@ -51,7 +51,7 @@
 
 .filters-clear {
   font-size: 0.875rem;
-  color: #ff6900;
+  color: #c2410c;
   text-decoration: none;
   font-weight: 500;
   padding: 0.375rem 0.75rem;
@@ -586,7 +586,7 @@
 .filters-apply-button {
   width: 100%;
   padding: 0.875rem;
-  background: #ff6900;
+  background: #c2410c;
   color: white;
   border: none;
   border-radius: 8px;
@@ -684,5 +684,11 @@
   .filters-overlay.open {
     opacity: 1;
     pointer-events: auto;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .filters-clear {
+    color: #fb923c; /* 6.6:1 on dark panels */
   }
 }

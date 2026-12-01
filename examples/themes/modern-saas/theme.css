@@ -39,8 +39,8 @@
 
   /* Text Colors */
   --color-text: #1e293b;
-  --color-text-secondary: #64748b;
-  --color-text-muted: #94a3b8;
+  --color-text-secondary: #566476; /* AA on all theme surfaces */
+  --color-text-muted: #5b6b7f; /* was #94a3b8, 2.6:1 on white */
   --color-heading: #0f172a;
 
   /* Borders */
@@ -984,7 +984,7 @@ body {
   --color-background-accent: #1e3a8a;
   --color-text: #f1f5f9;
   --color-text-secondary: #cbd5e1;
-  --color-text-muted: #94a3b8;
+  --color-text-muted: #a8b5c7; /* 5.0:1 even on the muted dark panel */
   --color-heading: #f8fafc;
   --color-border: #334155;
   --color-border-light: #475569;
@@ -1005,7 +1005,7 @@ body {
     --color-background-accent: #1e3a8a;
     --color-text: #f1f5f9;
     --color-text-secondary: #cbd5e1;
-    --color-text-muted: #94a3b8;
+    --color-text-muted: #a8b5c7; /* 5.0:1 even on the muted dark panel */
     --color-heading: #f8fafc;
     --color-border: #334155;
     --color-border-light: #475569;

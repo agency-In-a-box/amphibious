@@ -244,7 +244,7 @@ code {
   border-radius: 4px;
 }
 .return-value strong {
-  color: #2e7d32;
+  color: var(--tip-text, #1b5e20);
 }
 
 /* Example Section */

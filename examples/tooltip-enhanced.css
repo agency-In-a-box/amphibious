@@ -84,7 +84,7 @@
             border: 1px solid #e2e8f0;
             border-radius: 8px;
             text-align: center;
-            background: #f8fafc;
+            background: var(--color-surface);
             min-height: 150px;
             display: flex;
             flex-direction: column;
@@ -214,7 +214,7 @@
             text-decoration: underline;
             text-decoration-style: dotted;
             text-underline-offset: 2px;
-            color: var(--color-primary);
+            color: var(--color-primary-dark);
         }
 
         .position-grid {
@@ -224,7 +224,7 @@
             max-width: 600px;
             margin: 2rem auto;
             padding: 3rem;
-            background: #f8fafc;
+            background: var(--color-surface);
             border-radius: 12px;
         }
 
@@ -361,7 +361,7 @@
         }
 
         .alert-info {
-            background: #dbeafe;
+            background: color-mix(in srgb, #2563eb 14%, transparent);
             color: #306ac9;
             border: 1px solid #3b82f6;
         }

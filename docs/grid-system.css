@@ -207,9 +207,9 @@ th {
   color: #1565c0;
 }
 .aiab-alert-tip {
-  background: #e8f5e9;
+  background: color-mix(in srgb, #2e7d32 10%, transparent);
   border-left: 4px solid #4caf50;
-  color: #2e7d32;
+  color: var(--tip-text);
 }
 .aiab-alert-warning {
   background: #fff3e0;
@@ -229,7 +229,8 @@ th {
   margin-left: 0.5rem;
 }
 .aiab-badge.new {
-  background: #4caf50;
+  background: #2e7d32; /* white text 5.1:1 */
+  color: #ffffff;
 }
 .aiab-badge.legacy {
   background: #ff9800;
