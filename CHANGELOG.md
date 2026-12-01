@@ -5,7 +5,9 @@ All notable changes to Amphibious will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.3.0] - 2026-12-01
+
+Accessibility release: the primary orange meets WCAG AA, dark mode works across the docs site and demos, and every page now passes axe colour-contrast in both themes. Adds heading-level utilities and new colour tokens.
 
 ### Changed
 
