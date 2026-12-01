@@ -253,10 +253,14 @@
   }
 }
 
-/* Form Fields */
-.aiab-form-field {
+/* Form Fields: builder canvas fields only. The generic .aiab-form-field class is
+   also used by plain forms, which must not get the builder's margin, padding,
+   drag cursor or hover shadow. */
+.aiab-form-builder .aiab-form-field {
   position: relative;
-  margin: 16px;
+  /* 24px bottom is what rendered all along (the form-validation rule's 1.5rem won
+     the cascade); stated here so scoping this rule does not change the builder */
+  margin: 16px 16px 24px;
   padding: 16px;
   background: var(--color-surface-elevated);
   border: 2px solid transparent;
