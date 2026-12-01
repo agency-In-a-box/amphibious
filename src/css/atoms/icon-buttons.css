@@ -74,6 +74,7 @@
 
 .aiab-icon-button:active {
   background-color: var(--icon-button-active-bg);
+  transition-duration: 80ms; /* feedback on press, not a beat later */
 }
 
 .aiab-icon-button:focus-visible {

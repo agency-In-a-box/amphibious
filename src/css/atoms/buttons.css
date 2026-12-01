@@ -115,6 +115,12 @@
     text-decoration: none;
   }
 
+  /* Feedback on press, not release: a short transition in, the normal one out */
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    transform: scale(0.97);
+    transition-duration: 80ms;
+  }
+
   &:disabled {
     pointer-events: none;
     opacity: 0.65;
@@ -665,6 +671,12 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .aiab-btn {
     transition: none;
+  }
+
+  /* Keep the press feedback without the movement */
+  .aiab-btn:active:not(:disabled, [aria-disabled="true"]) {
+    transform: none;
+    opacity: 0.85;
   }
 
   .aiab-btn-loading::after {
