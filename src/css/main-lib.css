@@ -92,5 +92,11 @@
 /* Accessibility Contrast Fixes - WCAG compliance */
 @import "./accessibility/contrast-fixes.css";
 
+/* Reduced motion for components without their own handling (generated) */
+@import "./accessibility/reduced-motion.css";
+
+/* Touch targets on coarse pointers, last so it beats earlier height resets */
+@import "./accessibility/touch-targets.css";
+
 /* Print styles */
 @import "./print.css";

@@ -1,0 +1,20 @@
+/**
+ * Touch targets: at least 44 x 44 CSS px where the pointer is a finger
+ * (Apple HIG / WCAG 2.5.5). Lives here, imported last, because earlier
+ * stylesheets (forms-qa-fixes.css) reset button heights.
+ */
+
+@media (pointer: coarse) {
+  .aiab-btn,
+  .aiab-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .aiab-icon-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
