@@ -526,3 +526,13 @@ body.aiab-modal-open {
     transform: translateX(0);
   }
 }
+
+/* Reduced transparency: no blur behind the dialog, a stronger scrim instead */
+@media (prefers-reduced-transparency: reduce) {
+  .aiab-modal_overlay,
+  .aiab-modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

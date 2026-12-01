@@ -1011,3 +1011,10 @@ body {
     --color-border-light: #475569;
   }
 }
+
+@media (prefers-reduced-transparency: reduce) {
+  .saas-nav {
+    background: var(--color-background);
+    backdrop-filter: none;
+  }
+}
