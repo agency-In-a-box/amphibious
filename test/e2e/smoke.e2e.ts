@@ -3,6 +3,7 @@ import { join, relative, sep } from 'node:path';
 import { expect, type Page, test } from '@playwright/test';
 
 const SITE = join(import.meta.dirname, '../../dist-site');
+const AXE = join(import.meta.dirname, '../../node_modules/axe-core/axe.min.js');
 
 /** Every published page as a URL path, e.g. /docs/form.html -> /docs/form. */
 function publishedPages(dir = SITE): string[] {
@@ -172,6 +173,36 @@ test.describe('behaviour', () => {
     }
     expect(problems, problems.join('\n')).toEqual([]);
   });
+
+  for (const theme of ['light', 'dark'] as const) {
+    test(`text meets WCAG AA colour contrast in ${theme} mode`, async ({ browser }) => {
+      test.setTimeout(240_000);
+      const context = await browser.newContext({ colorScheme: theme });
+      await context.addInitScript((t) => {
+        try {
+          localStorage.setItem('amphibious-theme', t);
+        } catch {}
+      }, theme);
+      const page = await context.newPage();
+      const problems: string[] = [];
+      for (const path of pages.filter((p) => p !== '/404')) {
+        await page.goto(path, { waitUntil: 'networkidle' });
+        await page.addScriptTag({ path: AXE });
+        const failures = await page.evaluate(async () => {
+          // biome-ignore lint/suspicious/noExplicitAny: axe is injected at runtime
+          const axe = (window as any).axe;
+          const { violations } = await axe.run(document, { runOnly: ['color-contrast'] });
+          return violations.flatMap(
+            (v: { nodes: { target: string[]; any: { message: string }[] }[] }) =>
+              v.nodes.map((n) => `${n.target.join(' ')}: ${n.any[0]?.message.split('.')[0]}`),
+          );
+        });
+        for (const f of failures) problems.push(`${path} ${f}`);
+      }
+      await context.close();
+      expect(problems, problems.join('\n')).toEqual([]);
+    });
+  }
 
   test('robots.txt and sitemap.xml are published and list the pages', async ({ request }) => {
     const robots = await request.get('/robots.txt');

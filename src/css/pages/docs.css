@@ -74,3 +74,14 @@
   opacity: 0.9;
   color: white;
 }
+
+/* Tip text: dark green in light mode, light green on dark */
+:root {
+  --tip-text: #1b5e20;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tip-text: #81c784;
+  }
+}

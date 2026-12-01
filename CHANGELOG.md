@@ -33,7 +33,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dark mode: success, info and danger buttons and success/info badges use dark text on their bright fills; outline-danger text is lighter; pill tabs use `--color-on-primary`
 - `cowork-demo` loads `dark-mode.css`
 - More library colours at AA: step descriptions, validation warning and neutral text (with a dark-mode neutral), sidebar badge, dark-mode outline-success; new `--color-danger-text` token for red text (`#c82333`, `#ff6b6b` in dark)
-- axe colour-contrast failures across the site: light mode 1181 to 52 nodes, dark mode 2539 to 111
+- Avatar variants (primary, success, warning, info, danger) use darker text on their tinted backgrounds; avatar initials and solid-alert text inherit their component colour instead of the page text colour
+- Dark mode: secondary and outline-secondary buttons keep a dark fill and light text, warning badges use amber text, `--nav-bg` has a dark value, pill-tab badges darken the tab colour instead of lightening it
+- Accordion success/info headers, step "complete" titles, validation error text, Apple caption text and colour-picker tabs meet AA
+- `.aiab-example-card` styles only its call-to-action link (`> a`); it was turning every link inside demo cards into an orange button
+- **Colour contrast: 0 axe failures on every page in light and dark mode** (from 1181 / 2539). A browser test now runs axe's colour-contrast check on every page in both themes
 
 ## [2.2.0] - 2026-11-25
 

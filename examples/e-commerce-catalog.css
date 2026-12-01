@@ -331,7 +331,7 @@
       color: var(--color-text);
     }
     .aiab-slat-meta .aiab-price--sale .aiab-price-current {
-      color: var(--color-danger);
+      color: var(--color-danger-text);
     }
     .aiab-slat-meta .aiab-price--sale .aiab-price-original {
       text-decoration: line-through;
@@ -441,7 +441,7 @@
       font-weight: 600;
       border-radius: 4px;
     }
-    .aiab-badge.new { background: var(--color-success); }
+    .aiab-badge.new { background: var(--color-success); color: var(--badge-success-color, #fff); }
     .aiab-badge.sale { background: var(--color-danger); }
     .aiab-badge.limited { background: var(--color-warning); color: #000; }
     .aiab-product-actions {
@@ -570,7 +570,7 @@
     .aiab-price-discount {
       white-space: nowrap;
       font-size: 0.875rem;
-      color: var(--color-danger);
+      color: var(--color-danger-text);
       font-weight: 600;
     }
     .aiab-product-shipping {

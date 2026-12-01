@@ -246,7 +246,7 @@
 
 .aiab-pagination li.aiab-active span {
   background: var(--docs-link, #0069db);
-  color: #fff;
+  color: var(--docs-link-contrast, #fff);
   border-color: #007bff;
 }
 

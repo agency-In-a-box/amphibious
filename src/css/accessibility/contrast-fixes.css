@@ -137,7 +137,7 @@ a {
 .aiab-text-warning,
 .aiab-alert-warning,
 .aiab-badge-warning {
-  color: #856404; /* Dark amber for text */
+  color: var(--badge-warning-color-text, #856404); /* dark amber; amber-yellow in dark mode */
   background-color: var(--color-warning-light); /* Light amber background */
   border-color: #ffeebb;
 }

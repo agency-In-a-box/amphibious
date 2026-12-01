@@ -165,7 +165,7 @@ body {
 }
 
 .aiab-cart-clear {
-  color: var(--color-danger);
+  color: var(--color-danger-text);
   background: none;
   border: none;
   cursor: pointer;
@@ -260,7 +260,7 @@ body {
 }
 
 .aiab-cart-low-stock {
-  color: var(--color-warning);
+  color: var(--validation-warning);
 }
 
 .aiab-cart-out-of-stock {

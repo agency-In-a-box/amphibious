@@ -53,7 +53,7 @@
     --color-primary-text: #ff9500;
     /* Bright orange is 2.2:1 with white, so text on it is dark (7.7:1) */
     --color-on-primary: #1c1c1e;
-    --color-success: #28a745; /* 5.4:1 as text on dark */
+    --color-success: #34c759; /* AA on #1c1c1e and #2c2c2e cards */
     --color-info: #17a2b8; /* brighter teal reads on dark backgrounds */
     --color-info: #17a2b8; /* brighter teal reads on dark backgrounds */
     /* Nav links were orange in dark mode only because the global link rule outranked the nav; set it explicitly */
@@ -62,6 +62,26 @@
     --badge-info-color: #1c1c1e;
     --btn-danger-outline-text: #ff6b6b; /* 5.6:1 on dark surfaces */
     --btn-success-outline-text: #4cd964; /* 8.6:1 on dark surfaces */
+    --icon-color-warning: #fbbf24;
+    --nav-bg: #1c1c1e;
+    --accordion-info-text: #8ab4ff;
+    /* gray-600 flips light in dark mode; secondary buttons keep a dark fill */
+    --btn-secondary-bg: #636366;
+    --btn-secondary-border: #636366;
+    --badge-warning-color-text: #fbbf24;
+    --btn-secondary-outline-text: #aeaeb2;
+    --btn-secondary-outline-text: #aeaeb2;
+    --badge-secondary-color: #1c1c1e;
+    --badge-warning-color: #1c1c1e;
+    --icon-color-warning: #fbbf24;
+    --nav-bg: #1c1c1e;
+    --accordion-info-text: #8ab4ff;
+    /* gray-600 flips light in dark mode; secondary buttons keep a dark fill */
+    --btn-secondary-bg: #636366;
+    --btn-secondary-border: #636366;
+    --badge-warning-color-text: #fbbf24;
+    --badge-secondary-color: #1c1c1e;
+    --badge-warning-color: #1c1c1e;
     --color-danger-text: #ff6b6b;
     --btn-success-outline-text: #4cd964; /* 8.6:1 on dark surfaces */
     --color-danger-text: #ff6b6b;
@@ -70,7 +90,7 @@
     --btn-danger-outline-text: #ff6b6b; /* 5.6:1 on dark surfaces */
     /* Nav links were orange in dark mode only because the global link rule outranked the nav; set it explicitly */
     --nav-text: var(--color-primary-hover);
-    --color-success: #28a745; /* 5.4:1 as text on dark */
+    --color-success: #34c759; /* AA on #1c1c1e and #2c2c2e cards */
 
     /* Gray scale — inverted for dark mode */
     --apple-gray-50: #1c1c1e;

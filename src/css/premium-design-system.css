@@ -57,6 +57,14 @@
      Premium components below use var() references to those canonical tokens. */
 }
 
+/* Dark mode: the brand blue is 3.1:1 on dark surfaces; a lighter blue reads */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --premium-color-primary: #6aa5ff;
+    --premium-color-primary-hover: #8ab8ff;
+  }
+}
+
 /* ==========================================================================
    Interactive Elements - Where Design Meets Intention
    ========================================================================== */

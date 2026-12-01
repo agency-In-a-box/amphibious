@@ -43,8 +43,8 @@
       
       /* Text Colors */
       --color-text: #1e293b;
-      --color-text-secondary: #64748b;
-      --color-text-muted: #94a3b8;
+      --color-text-secondary: #566476;
+      --color-text-muted: #5b6b7f;
       --color-heading: #0f172a;
       
       /* Borders */
@@ -77,6 +77,40 @@
       --transition-fast: 150ms;
       --transition-normal: 200ms;
     }
+
+    /* Dark palette (mirrors theme.css). Without it the library's dark tokens
+       replaced some of these variables and not others. */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --color-primary: #60a5fa;
+        --color-primary-hover: #3b82f6;
+        --color-primary-light: #1e3a8a;
+        --color-background: #0f172a;
+        --color-background-subtle: #1e293b;
+        --color-background-muted: #334155;
+        --color-text: #f1f5f9;
+        --color-text-secondary: #cbd5e1;
+        --color-text-muted: #a8b5c7;
+        --color-heading: #f8fafc;
+        --color-border: #334155;
+        --color-border-light: #475569;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --color-primary: #60a5fa;
+      --color-primary-hover: #3b82f6;
+      --color-primary-light: #1e3a8a;
+      --color-background: #0f172a;
+      --color-background-subtle: #1e293b;
+      --color-background-muted: #334155;
+      --color-text: #f1f5f9;
+      --color-text-secondary: #cbd5e1;
+      --color-text-muted: #a8b5c7;
+      --color-heading: #f8fafc;
+      --color-border: #334155;
+      --color-border-light: #475569;
+    }
     
     * {
       box-sizing: border-box;
@@ -104,7 +138,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.95);
+      background: color-mix(in srgb, var(--color-background) 95%, transparent);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--color-border-light);
     }

@@ -326,10 +326,10 @@
       background: var(--color-primary-dark);
     }
     .btn-buy-now {
+  color: var(--badge-success-color, #fff);
       flex: 1;
       padding: 1rem;
       background: var(--color-success);
-      color: white;
       border: none;
       border-radius: 4px;
       font-size: 1.125rem;

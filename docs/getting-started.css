@@ -264,3 +264,8 @@ code {
     background: #3f1a1d;
   }
 }
+
+/* Links in tinted callouts */
+.callout a {
+  color: var(--color-primary-dark);
+}

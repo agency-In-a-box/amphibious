@@ -58,13 +58,14 @@
       background: #059669;
     }
     .aiab-button--error {
-      background: #ef4444;
+      background: #dc2626;
     }
     .aiab-button--error:hover {
       background: #dc2626;
     }
     .aiab-button--warning {
       background: #f59e0b;
+      color: #1c1c1e; /* white is 2.1:1 on amber */
     }
     .aiab-button--warning:hover {
       background: #d97706;

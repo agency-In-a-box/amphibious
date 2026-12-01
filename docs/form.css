@@ -71,7 +71,7 @@ ol ul li {
 }
 
 .vcard a {
-  color: #1b378c;
+  color: var(--docs-link, #1b378c);
   text-decoration: none;
 }
 

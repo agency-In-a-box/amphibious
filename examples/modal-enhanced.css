@@ -373,7 +373,7 @@
 
         .feature-badge {
             display: inline-block;
-            background: #f0fdf4;
+            background: color-mix(in srgb, var(--color-success) 7%, transparent);
             color: var(--color-success);
             padding: 0.25rem 0.75rem;
             border-radius: 20px;

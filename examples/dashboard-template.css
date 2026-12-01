@@ -175,7 +175,7 @@
       color: var(--color-primary);
     }
     .nav-section a.aiab-active {
-      background: #f0f4ff;
+      background: var(--color-primary-alpha-10);
       color: var(--color-primary);
       font-weight: 500;
     }
@@ -430,7 +430,7 @@
     .text-primary { color: var(--color-primary); }
     .text-success { color: var(--color-success); }
     .text-warning { color: var(--validation-warning); }
-    .text-danger { color: #dc3545; }
+    .text-danger { color: var(--color-danger-text); }
     .bg-primary { background: #e3f2fd; color: #1976d2; }
     .bg-success { background: #e8f5e9; color: #388e3c; }
     .bg-warning { background: #fff3e0; color: #f57c00; }

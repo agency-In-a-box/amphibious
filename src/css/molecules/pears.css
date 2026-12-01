@@ -80,13 +80,13 @@ ul.aiab-stats li {
   color: var(--color-primary);
 }
 .aiab-stats.aiab-stats--colored li:nth-child(2) a {
-  color: #10b981;
+  color: var(--color-success);
 }
 .aiab-stats.aiab-stats--colored li:nth-child(3) a {
-  color: #f59e0b;
+  color: var(--validation-warning, #92400e);
 }
 .aiab-stats.aiab-stats--colored li:nth-child(4) a {
-  color: #ef4444;
+  color: var(--color-danger-text, #c82333);
 }
 
 /* Stats Grid for Cards */
@@ -145,11 +145,11 @@ ul.aiab-stats li {
   gap: 0.25rem;
 
   &.positive {
-    color: #10b981;
+    color: var(--color-success);
   }
 
   &.negative {
-    color: #ef4444;
+    color: var(--color-danger-text, #c82333);
   }
 }
 
