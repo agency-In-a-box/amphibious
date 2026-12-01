@@ -23,7 +23,7 @@
    ======================================== */
 
 :root {
-  --validation-error: #dc2626;
+  --validation-error: #b91c1c; /* 5.9:1 on the error background */
   --validation-error-bg: #fee2e2;
   --validation-error-border: #fca5a5;
 

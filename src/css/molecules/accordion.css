@@ -288,13 +288,13 @@
 /* Success */
 .aiab-accordion--success .aiab-accordion-item.aiab-active .aiab-accordion-header {
   background-color: #dcfce7;
-  color: #16a34a;
+  color: #166534; /* 6.5:1 on #dcfce7 */
 }
 
 /* Info */
 .aiab-accordion--info .aiab-accordion-item.aiab-active .aiab-accordion-header {
   background-color: var(--color-accent-light);
-  color: var(--color-accent);
+  color: var(--accordion-info-text, #1d4ed8);
 }
 
 /* Warning */

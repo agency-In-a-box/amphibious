@@ -16,7 +16,7 @@
   height: 2.5rem;
   border-radius: 50%;
   background-color: var(--color-gray-300);
-  color: var(--color-gray-550);
+  color: var(--color-gray-700); /* 6.6:1 on the avatar grey */
   font-weight: 500;
   font-size: 1rem;
   line-height: 1;
@@ -35,6 +35,7 @@
 
 /* Avatar initials */
 .aiab-avatar-initials {
+  color: inherit; /* keep the avatar colour, not the page text colour */
   text-transform: uppercase;
   font-weight: 600;
 }
@@ -118,7 +119,7 @@
 /* Primary */
 .aiab-avatar--primary {
   background-color: var(--color-warning-light);
-  color: var(--color-primary-text);
+  color: var(--color-primary-dark);
 }
 
 /* Secondary */
@@ -130,25 +131,25 @@
 /* Success */
 .aiab-avatar--success {
   background-color: var(--color-success-light);
-  color: var(--color-success);
+  color: #155724;
 }
 
 /* Danger */
 .aiab-avatar--danger {
   background-color: var(--color-danger-light);
-  color: var(--color-danger);
+  color: #721c24;
 }
 
 /* Warning */
 .aiab-avatar--warning {
   background-color: var(--color-warning-light);
-  color: var(--color-warning-hover);
+  color: #856404;
 }
 
 /* Info */
 .aiab-avatar--info {
   background-color: var(--color-accent-light);
-  color: var(--color-accent);
+  color: #1e40af;
 }
 
 /* Dark */
@@ -333,6 +334,7 @@
   font-size: 0.875rem;
   border: 2px solid white;
   margin-inline-start: -0.5rem;
+  color: var(--color-text);
 }
 
 /* ========================================

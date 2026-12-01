@@ -29,7 +29,7 @@
   --color-accent-dark: #1e40af;
 
   /* Status color variants (hover/active states, light backgrounds) */
-  --color-success-hover: #218838;
+  --color-success-hover: #1a7431; /* 5.3:1 on #f8f9fa */
   --color-success-light: #d4edda;
   --color-danger-hover: #c82333;
   --color-danger-light: #f8d7da;

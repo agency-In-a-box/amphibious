@@ -405,7 +405,7 @@ input[type="button"]:focus-visible {
 }
 
 .aiab-btn-outline-secondary {
-  color: var(--btn-secondary-bg);
+  color: var(--btn-secondary-outline-text, var(--btn-secondary-bg));
   border-color: var(--btn-secondary-bg);
   background-color: transparent;
 

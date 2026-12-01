@@ -90,7 +90,7 @@
   border-bottom: 1px solid var(--apple-gray-200, #e0e0e0);
   position: sticky;
   top: 0;
-  background: white;
+  background: var(--color-surface-elevated);
   z-index: 5;
 
   & h3:where(:not(.aiab-h1, .aiab-h2, .aiab-h3, .aiab-h4, .aiab-h5, .aiab-h6)),
@@ -112,7 +112,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: var(--apple-gray-600, #757575);
+  color: var(--color-text-secondary);
   margin-bottom: 12px;
 }
 
@@ -183,7 +183,7 @@
   border-bottom: 2px solid transparent;
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--apple-gray-600, #757575);
+  color: var(--color-text-secondary);
   cursor: pointer;
   transition: all var(--duration-instant, 150ms) var(--ease-apple-smooth);
 
@@ -431,7 +431,7 @@
   border-bottom: 1px solid var(--apple-gray-200, #e0e0e0);
   position: sticky;
   top: 0;
-  background: white;
+  background: var(--color-surface-elevated);
   z-index: 5;
 
   & h3:where(:not(.aiab-h1, .aiab-h2, .aiab-h3, .aiab-h4, .aiab-h5, .aiab-h6)),

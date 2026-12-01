@@ -562,3 +562,9 @@
     display: none;
   }
 }
+
+/* Solid alerts: title and message inherit the alert's colour instead of the
+   page's default text colour */
+.aiab-alert--solid :is(.aiab-alert__title, .aiab-alert__message) {
+  color: inherit;
+}
