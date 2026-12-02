@@ -26,6 +26,7 @@ bun run preview          # Preview production build
 # Code Quality
 bun run lint             # Run Biome linter
 bun run lint:fix         # Auto-fix linting issues
+bun run generate:reduced-motion  # Regenerate accessibility/reduced-motion.css after adding or changing a transition/animation (a test fails if it is stale)
 bun run format           # Format code with Biome
 bun run typecheck        # TypeScript type checking
 

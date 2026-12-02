@@ -619,3 +619,19 @@
     background: linear-gradient(180deg, #111827 0%, #1f2937 100%);
   }
 }
+
+/* Reduced transparency / more contrast: a solid bar with a defined edge instead of
+   a translucent blurred one */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .aiab-apple-nav {
+    background: var(--color-surface-elevated);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .aiab-apple-nav {
+    border-bottom-color: var(--color-text);
+  }
+}

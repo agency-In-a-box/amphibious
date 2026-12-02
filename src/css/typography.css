@@ -16,6 +16,10 @@ body {
     color 200ms ease;
 }
 
+html {
+  font-optical-sizing: auto; /* variable and system fonts adapt their shapes to the size */
+}
+
 /* Headings
    ========================================================================== */
 
@@ -43,6 +47,8 @@ h6 a {
 h1 {
   font-size: var(--font-size-h1, 3em);
   font-weight: 300;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
   margin: 0 0 0.67em 0;
 
   & small {
@@ -54,10 +60,14 @@ h1 {
 h2 {
   font-weight: 300;
   font-size: var(--font-size-h2, 2em);
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
 }
 
 h3 {
   font-size: var(--font-size-h3, 1.6em);
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-heading);
 }
 
 h4 {
@@ -83,32 +93,44 @@ h6 {
 .aiab-h1 {
   font-size: var(--font-size-h1, 3em);
   font-weight: 300;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
   margin: 0 0 0.67em 0;
 }
 
 .aiab-h2 {
   font-size: var(--font-size-h2, 2em);
   font-weight: 300;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-title);
 }
 
 .aiab-h3 {
   font-size: var(--font-size-h3, 1.6em);
   font-weight: normal;
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-heading);
 }
 
 .aiab-h4 {
   font-size: var(--font-size-h4, 1.3em);
   font-weight: normal;
+  letter-spacing: 0;
+  line-height: var(--line-height-base);
 }
 
 .aiab-h5 {
   font-size: var(--font-size-h5, 1.2em);
   font-weight: normal;
+  letter-spacing: 0;
+  line-height: var(--line-height-base);
 }
 
 .aiab-h6 {
   font-size: var(--font-size-h6, 1em);
   font-weight: bold;
+  letter-spacing: 0;
+  line-height: var(--line-height-base);
 }
 
 /* Text Utilities
