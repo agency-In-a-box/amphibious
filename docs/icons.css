@@ -74,7 +74,7 @@ body {
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
   border: 2px solid transparent;
   user-select: none;
 }
@@ -143,7 +143,7 @@ body {
   padding: 1.5rem;
   text-align: center;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
   position: relative;
 }
 
@@ -202,7 +202,7 @@ body {
   font-size: 0.75rem;
   transform: translateY(-20px);
   opacity: 0;
-  transition: all 0.3s;
+  transition: color 0.3s, background-color 0.3s, border-color 0.3s, box-shadow 0.3s, opacity 0.3s, transform 0.3s;
   pointer-events: none;
 }
 

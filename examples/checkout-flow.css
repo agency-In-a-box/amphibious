@@ -51,7 +51,7 @@ body {
   align-items: center;
   justify-content: center;
   font-weight: 600;
-  transition: all 0.3s;
+  transition: color 0.3s, background-color 0.3s, border-color 0.3s, box-shadow 0.3s, opacity 0.3s, transform 0.3s;
 }
 .aiab-checkout-progress-steps li.aiab-active .aiab-checkout-step-number {
   background: var(--color-primary);
@@ -161,7 +161,7 @@ input:invalid {
   border: 1px solid var(--color-gray-300);
   border-radius: 4px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
 }
 .aiab-checkout-radio-option:hover,
 .aiab-checkout-checkbox-option:hover {

@@ -85,7 +85,7 @@
             border-radius: 8px;
             text-align: center;
             background: var(--color-surface-elevated);
-            transition: all 0.2s;
+            transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
         }
 
         .demo-card:hover {
@@ -208,7 +208,7 @@
             background: var(--color-surface-elevated);
             border-radius: 6px;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
         }
 
         .option-btn:hover {
@@ -312,7 +312,7 @@
             background: var(--color-surface-elevated);
             border-radius: 6px;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
         }
 
         .animation-btn:hover {

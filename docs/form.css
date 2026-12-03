@@ -120,7 +120,7 @@ input[type="radio"].custom + span:before {
   border: 2px solid #ccc;
   border-radius: 50%;
   background: var(--color-surface-elevated);
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 input[type="radio"].custom:checked + span:before {
@@ -148,7 +148,7 @@ input[type="checkbox"].custom + span:before {
   border: 2px solid #ccc;
   border-radius: 3px;
   background: var(--color-surface-elevated);
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 input[type="checkbox"].custom:checked + span:before {
@@ -387,7 +387,7 @@ aside .vcard address {
   border: none;
   padding: 0;
   overflow: hidden;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .search-input-wrapper:focus-within {
