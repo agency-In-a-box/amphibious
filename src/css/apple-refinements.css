@@ -65,17 +65,40 @@
 
 /* Refined button transitions with Apple bounce — scoped to AIAB only */
 .aiab-btn {
-  transition: all var(--duration-instant) var(--ease-apple-bounce);
+  transition:
+    color var(--duration-instant) var(--ease-apple-bounce),
+    background-color var(--duration-instant) var(--ease-apple-bounce),
+    border-color var(--duration-instant) var(--ease-apple-bounce),
+    box-shadow var(--duration-instant) var(--ease-apple-bounce),
+    opacity var(--duration-instant) var(--ease-apple-bounce),
+    transform var(--duration-instant) var(--ease-apple-bounce),
+    text-decoration var(--duration-instant) var(--ease-apple-bounce),
+    outline var(--duration-instant) var(--ease-apple-bounce);
 }
 
 .aiab-btn:hover {
   transform: translateY(-1px);
-  transition: all var(--duration-fast) var(--ease-apple-bounce);
+  transition:
+    color var(--duration-fast) var(--ease-apple-bounce),
+    background-color var(--duration-fast) var(--ease-apple-bounce),
+    border-color var(--duration-fast) var(--ease-apple-bounce),
+    box-shadow var(--duration-fast) var(--ease-apple-bounce),
+    opacity var(--duration-fast) var(--ease-apple-bounce),
+    transform var(--duration-fast) var(--ease-apple-bounce),
+    outline var(--duration-fast) var(--ease-apple-bounce);
 }
 
 .aiab-btn:active {
   transform: translateY(0);
-  transition: all var(--duration-instant) var(--ease-apple-in);
+  transition:
+    color var(--duration-instant) var(--ease-apple-in),
+    background-color var(--duration-instant) var(--ease-apple-in),
+    border-color var(--duration-instant) var(--ease-apple-in),
+    box-shadow var(--duration-instant) var(--ease-apple-in),
+    opacity var(--duration-instant) var(--ease-apple-in),
+    transform var(--duration-instant) var(--ease-apple-in),
+    text-decoration var(--duration-instant) var(--ease-apple-in),
+    outline var(--duration-instant) var(--ease-apple-in);
 }
 
 /* Form input transitions — scoped to AIAB only */
@@ -204,7 +227,13 @@
 
 /* Card hover with elegant lift */
 .aiab-card {
-  transition: all var(--duration-fast) var(--ease-apple-smooth);
+  transition:
+    color var(--duration-fast) var(--ease-apple-smooth),
+    background-color var(--duration-fast) var(--ease-apple-smooth),
+    border-color var(--duration-fast) var(--ease-apple-smooth),
+    box-shadow var(--duration-fast) var(--ease-apple-smooth),
+    opacity var(--duration-fast) var(--ease-apple-smooth),
+    transform var(--duration-fast) var(--ease-apple-smooth);
 }
 
 .aiab-card:hover {
@@ -323,12 +352,29 @@ html {
 .aiab-btn {
   font-weight: var(--font-weight-medium);
   letter-spacing: -0.01em;
-  transition: all var(--duration-instant) var(--ease-apple-bounce);
+  transition:
+    color var(--duration-instant) var(--ease-apple-bounce),
+    background-color var(--duration-instant) var(--ease-apple-bounce),
+    border-color var(--duration-instant) var(--ease-apple-bounce),
+    box-shadow var(--duration-instant) var(--ease-apple-bounce),
+    opacity var(--duration-instant) var(--ease-apple-bounce),
+    transform var(--duration-instant) var(--ease-apple-bounce),
+    text-decoration var(--duration-instant) var(--ease-apple-bounce),
+    outline var(--duration-instant) var(--ease-apple-bounce);
 }
 
 /* Forms with Apple polish */
 .aiab-form-control {
-  transition: all var(--duration-fast) var(--ease-apple-smooth);
+  transition:
+    color var(--duration-fast) var(--ease-apple-smooth),
+    background-color var(--duration-fast) var(--ease-apple-smooth),
+    border-color var(--duration-fast) var(--ease-apple-smooth),
+    box-shadow var(--duration-fast) var(--ease-apple-smooth),
+    opacity var(--duration-fast) var(--ease-apple-smooth),
+    transform var(--duration-fast) var(--ease-apple-smooth),
+    outline var(--duration-fast) var(--ease-apple-smooth),
+    padding-top var(--duration-fast) var(--ease-apple-smooth),
+    padding-bottom var(--duration-fast) var(--ease-apple-smooth);
 }
 
 .aiab-form-control:hover {
@@ -337,12 +383,24 @@ html {
 
 /* Navigation with smooth transitions */
 .aiab-nav-link {
-  transition: all var(--duration-instant) var(--ease-apple-smooth);
+  transition:
+    color var(--duration-instant) var(--ease-apple-smooth),
+    background-color var(--duration-instant) var(--ease-apple-smooth),
+    border-color var(--duration-instant) var(--ease-apple-smooth),
+    box-shadow var(--duration-instant) var(--ease-apple-smooth),
+    opacity var(--duration-instant) var(--ease-apple-smooth),
+    transform var(--duration-instant) var(--ease-apple-smooth);
 }
 
 /* Badges with subtle animation */
 .aiab-badge {
-  transition: all var(--duration-instant) var(--ease-apple-bounce);
+  transition:
+    color var(--duration-instant) var(--ease-apple-bounce),
+    background-color var(--duration-instant) var(--ease-apple-bounce),
+    border-color var(--duration-instant) var(--ease-apple-bounce),
+    box-shadow var(--duration-instant) var(--ease-apple-bounce),
+    opacity var(--duration-instant) var(--ease-apple-bounce),
+    transform var(--duration-instant) var(--ease-apple-bounce);
 }
 
 .aiab-badge:hover {

@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`transition: all` is gone**: 156 rules (79 in the library, 77 in the docs and demo pages) now list only the properties their states change, found by analysing each rule's hover/focus/open/selected states. Three keep a layout property because the state really animates it (range-slider handle size, timeline event body expanding, floating-label padding). Elements with a running `transition: all` across the site: 5,695 to 0. Tests fail if it comes back
+
 - **Form builder demo**: Load Sample, Import and Templates called `formBuilder.loadForm()`, which does not exist (the method is `setFormData()`), and the tab script toggled `active` while the CSS expects `aiab-active`, so the Templates, Features and Integration tabs never opened. Both fixed, with a browser test
 - Button transitions list the six properties button states change instead of `all` (including the `forms-qa-fixes.css` override that re-set `all`), so layout properties no longer animate
 

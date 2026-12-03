@@ -63,7 +63,7 @@
       border-radius: 8px;
       font-size: 0.875rem;
       background: var(--color-surface);
-      transition: all 0.2s;
+      transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, outline 0.2s;
     }
     .search-input:focus {
       outline: none;
@@ -97,7 +97,7 @@
     .dashboard-sidebar {
       background: var(--color-surface-elevated);
       border-right: 1px solid #dee2e6;
-      transition: all 0.3s ease;
+      transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, transform 0.3s ease, grid-template-columns 0.3s ease, width 0.3s ease;
       position: relative;
     }
     .dashboard-sidebar.collapsed {
@@ -167,7 +167,7 @@
       gap: 0.75rem;
       padding: 0.75rem;
       border-radius: 6px;
-      transition: all 0.2s;
+      transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
       position: relative;
     }
     .nav-section a:hover {
@@ -234,7 +234,7 @@
       padding: 1.5rem;
       box-shadow: 0 1px 3px rgba(0,0,0,0.1);
       border: 1px solid #f0f0f0;
-      transition: all 0.2s;
+      transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
       position: relative;
     }
     .widget:hover {
@@ -405,7 +405,7 @@
       border-radius: 6px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;

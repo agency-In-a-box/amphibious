@@ -257,6 +257,31 @@ test.describe('behaviour', () => {
     expect(errors, errors.join('\n')).toEqual([]);
   });
 
+  test('no element transitions `all` (it animates layout properties too)', async ({ page }) => {
+    test.setTimeout(240_000);
+    const problems: string[] = [];
+    for (const path of pages.filter((p) => p !== '/404')) {
+      await page.goto(path, { waitUntil: 'networkidle' });
+      const offenders = await page.evaluate(() =>
+        [...document.querySelectorAll('*')]
+          .filter((el) => {
+            const cs = getComputedStyle(el);
+            return (
+              cs.transitionProperty
+                .split(',')
+                .map((x) => x.trim())
+                .includes('all') && Number.parseFloat(cs.transitionDuration) > 0
+            );
+          })
+          .map(
+            (el) => `${el.tagName.toLowerCase()}.${String(el.className).trim().split(/\s+/)[0]}`,
+          ),
+      );
+      for (const o of new Set(offenders)) problems.push(`${path}: ${o}`);
+    }
+    expect(problems, problems.join('\n')).toEqual([]);
+  });
+
   test('robots.txt and sitemap.xml are published and list the pages', async ({ request }) => {
     const robots = await request.get('/robots.txt');
     expect(robots.status()).toBe(200);

@@ -185,7 +185,7 @@
       cursor: pointer;
       text-align: center;
       border-radius: 4px;
-      transition: all 0.2s;
+      transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, outline 0.2s;
       position: relative;
     }
     .size-option:hover {
@@ -226,7 +226,7 @@
       border-radius: 50%;
       cursor: pointer;
       position: relative;
-      transition: all 0.2s;
+      transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, outline 0.2s;
     }
     .color-option:hover {
       transform: scale(1.1);
@@ -358,7 +358,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      transition: all 0.2s;
+      transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
     }
     .btn-secondary:hover {
       border-color: var(--color-primary);
@@ -404,7 +404,7 @@
       font-weight: 500;
       color: var(--color-text-secondary);
       margin-bottom: -2px;
-      transition: all 0.2s;
+      transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, border-bottom-color 0.2s, outline 0.2s, font-weight 0.2s;
     }
     .tab-button:hover {
       color: var(--color-text);

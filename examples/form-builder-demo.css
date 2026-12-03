@@ -48,7 +48,7 @@
       font-weight: 500;
       color: var(--color-text-secondary);
       cursor: pointer;
-      transition: all var(--duration-instant) var(--ease-apple-smooth);
+      transition: color var(--duration-instant) var(--ease-apple-smooth), background-color var(--duration-instant) var(--ease-apple-smooth), border-color var(--duration-instant) var(--ease-apple-smooth), box-shadow var(--duration-instant) var(--ease-apple-smooth), opacity var(--duration-instant) var(--ease-apple-smooth), transform var(--duration-instant) var(--ease-apple-smooth);
     }
 
     .demo-tab:hover {
@@ -159,7 +159,7 @@
       border-radius: 8px;
       text-align: center;
       cursor: pointer;
-      transition: all var(--duration-instant) var(--ease-apple-bounce);
+      transition: color var(--duration-instant) var(--ease-apple-bounce), background-color var(--duration-instant) var(--ease-apple-bounce), border-color var(--duration-instant) var(--ease-apple-bounce), box-shadow var(--duration-instant) var(--ease-apple-bounce), opacity var(--duration-instant) var(--ease-apple-bounce), transform var(--duration-instant) var(--ease-apple-bounce);
     }
 
     .template-btn:hover {

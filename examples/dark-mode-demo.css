@@ -21,7 +21,7 @@
       border: 2px solid var(--color-border, #dedede);
       border-radius: 12px;
       cursor: pointer;
-      transition: all var(--duration-fast) var(--ease-apple-bounce);
+      transition: color var(--duration-fast) var(--ease-apple-bounce), background-color var(--duration-fast) var(--ease-apple-bounce), border-color var(--duration-fast) var(--ease-apple-bounce), box-shadow var(--duration-fast) var(--ease-apple-bounce), opacity var(--duration-fast) var(--ease-apple-bounce), transform var(--duration-fast) var(--ease-apple-bounce);
       text-align: center;
     }
 

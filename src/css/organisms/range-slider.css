@@ -82,7 +82,16 @@
   border-radius: 50%;
   cursor: grab;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  transition: all var(--duration-instant, 150ms) var(--ease-apple-bounce);
+  transition:
+    color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    background-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    border-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    box-shadow var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    opacity var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    transform var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    width var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    height var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    outline var(--duration-instant, 150ms) var(--ease-apple-bounce);
   z-index: 2;
 
   &:hover {

@@ -91,7 +91,13 @@
 
   /* Behavior */
   cursor: pointer;
-  transition: all var(--motion-smooth);
+  transition:
+    color var(--motion-smooth),
+    background-color var(--motion-smooth),
+    border-color var(--motion-smooth),
+    box-shadow var(--motion-smooth),
+    opacity var(--motion-smooth),
+    transform var(--motion-smooth);
   transform: translateY(0);
   box-shadow: var(--shadow-medium);
 
@@ -121,7 +127,13 @@
   background: transparent;
   border: 1px solid currentColor;
   border-radius: var(--radius-md);
-  transition: all var(--motion-sharp);
+  transition:
+    color var(--motion-sharp),
+    background-color var(--motion-sharp),
+    border-color var(--motion-sharp),
+    box-shadow var(--motion-sharp),
+    opacity var(--motion-sharp),
+    transform var(--motion-sharp);
   position: relative;
   overflow: hidden;
 }
@@ -155,7 +167,13 @@
   background: var(--color-canvas);
   border-radius: var(--radius-lg);
   padding: var(--space-lg);
-  transition: all var(--motion-smooth);
+  transition:
+    color var(--motion-smooth),
+    background-color var(--motion-smooth),
+    border-color var(--motion-smooth),
+    box-shadow var(--motion-smooth),
+    opacity var(--motion-smooth),
+    transform var(--motion-smooth);
   box-shadow: var(--shadow-subtle);
 
   /* Subtle border for definition on white */

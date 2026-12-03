@@ -90,7 +90,7 @@ body {
   padding: 0.5rem;
   text-align: center;
   border-radius: 0.25rem;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .aiab-component-card .links a.aiab-primary {
@@ -159,7 +159,7 @@ body {
   padding: 1rem;
   background: var(--color-surface);
   border-radius: 0.25rem;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .quick-links li a:hover {

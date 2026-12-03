@@ -23,7 +23,7 @@
             justify-content: space-between;
             padding: 0 2rem;
             z-index: 100;
-            transition: all 0.3s ease;
+            transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
         }
 
         .app__header--with-sidebar {
@@ -63,7 +63,7 @@
         .app__content {
             flex: 1;
             padding: 6rem 2rem 2rem 2rem;
-            transition: all 0.3s ease;
+            transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
             min-width: 0;
         }
 
@@ -110,7 +110,7 @@
             background: var(--color-surface-elevated);
             cursor: pointer;
             font-size: 0.875rem;
-            transition: all 0.2s;
+            transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
         }
 
         .demo-button:hover {
