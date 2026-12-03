@@ -107,7 +107,13 @@
   background: white;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  transition: all var(--duration-fast, 250ms) var(--ease-apple-bounce);
+  transition:
+    color var(--duration-fast, 250ms) var(--ease-apple-bounce),
+    background-color var(--duration-fast, 250ms) var(--ease-apple-bounce),
+    border-color var(--duration-fast, 250ms) var(--ease-apple-bounce),
+    box-shadow var(--duration-fast, 250ms) var(--ease-apple-bounce),
+    opacity var(--duration-fast, 250ms) var(--ease-apple-bounce),
+    transform var(--duration-fast, 250ms) var(--ease-apple-bounce);
   cursor: pointer;
   animation: timelineSlideIn var(--duration-slow, 400ms) var(--ease-apple-bounce) backwards;
 
@@ -207,7 +213,15 @@
   max-height: 0;
   opacity: 0;
   overflow: hidden;
-  transition: all var(--duration-slow, 400ms) var(--ease-apple-smooth);
+  transition:
+    color var(--duration-slow, 400ms) var(--ease-apple-smooth),
+    background-color var(--duration-slow, 400ms) var(--ease-apple-smooth),
+    border-color var(--duration-slow, 400ms) var(--ease-apple-smooth),
+    box-shadow var(--duration-slow, 400ms) var(--ease-apple-smooth),
+    opacity var(--duration-slow, 400ms) var(--ease-apple-smooth),
+    transform var(--duration-slow, 400ms) var(--ease-apple-smooth),
+    max-height var(--duration-slow, 400ms) var(--ease-apple-smooth),
+    margin-top var(--duration-slow, 400ms) var(--ease-apple-smooth);
 }
 
 .aiab-event-description {
@@ -239,7 +253,13 @@
     font-size: 0.875rem;
     color: var(--apple-orange-500, var(--color-primary));
     text-decoration: none;
-    transition: all var(--duration-instant, 150ms) var(--ease-apple-bounce);
+    transition:
+      color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+      background-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+      border-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+      box-shadow var(--duration-instant, 150ms) var(--ease-apple-bounce),
+      opacity var(--duration-instant, 150ms) var(--ease-apple-bounce),
+      transform var(--duration-instant, 150ms) var(--ease-apple-bounce);
 
     &:hover {
       background: var(--apple-orange-500, var(--color-primary));
@@ -265,7 +285,13 @@
   border: none;
   cursor: pointer;
   color: var(--color-text-secondary, #666);
-  transition: all var(--duration-instant, 150ms) var(--ease-apple-smooth);
+  transition:
+    color var(--duration-instant, 150ms) var(--ease-apple-smooth),
+    background-color var(--duration-instant, 150ms) var(--ease-apple-smooth),
+    border-color var(--duration-instant, 150ms) var(--ease-apple-smooth),
+    box-shadow var(--duration-instant, 150ms) var(--ease-apple-smooth),
+    opacity var(--duration-instant, 150ms) var(--ease-apple-smooth),
+    transform var(--duration-instant, 150ms) var(--ease-apple-smooth);
 
   &:hover {
     color: var(--apple-orange-500, var(--color-primary));
@@ -401,7 +427,13 @@
   border-radius: 16px;
   font-size: 0.875rem;
   cursor: pointer;
-  transition: all var(--duration-instant, 150ms) var(--ease-apple-bounce);
+  transition:
+    color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    background-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    border-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    box-shadow var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    opacity var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    transform var(--duration-instant, 150ms) var(--ease-apple-bounce);
 
   &:hover {
     border-color: var(--apple-orange-500, var(--color-primary));
@@ -444,7 +476,13 @@
   border: 1px solid var(--color-border, var(--color-border));
   border-radius: 4px;
   cursor: pointer;
-  transition: all var(--duration-instant, 150ms) var(--ease-apple-bounce);
+  transition:
+    color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    background-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    border-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    box-shadow var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    opacity var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    transform var(--duration-instant, 150ms) var(--ease-apple-bounce);
 
   &:hover {
     background: var(--apple-orange-500, var(--color-primary));

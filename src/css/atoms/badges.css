@@ -13,7 +13,8 @@
   --badge-line-height: 1;
   --badge-padding-x: 0.5rem;
   --badge-padding-y: 0.25rem;
-  --badge-transition: all 0.15s ease;
+  --badge-transition:
+    color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
 
   /* Badge Colors */
   --badge-primary-bg: var(--color-primary);

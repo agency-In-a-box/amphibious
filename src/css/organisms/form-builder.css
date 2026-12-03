@@ -42,7 +42,13 @@
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all var(--duration-instant, 150ms) var(--ease-apple-bounce);
+  transition:
+    color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    background-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    border-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    box-shadow var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    opacity var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    transform var(--duration-instant, 150ms) var(--ease-apple-bounce);
 
   &:hover {
     background: var(--apple-gray-50, var(--color-code-bg));
@@ -132,7 +138,13 @@
   border: 1px solid var(--apple-gray-200, #e0e0e0);
   border-radius: 6px;
   cursor: move;
-  transition: all var(--duration-instant, 150ms) var(--ease-apple-bounce);
+  transition:
+    color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    background-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    border-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    box-shadow var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    opacity var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    transform var(--duration-instant, 150ms) var(--ease-apple-bounce);
   user-select: none;
 
   &:hover {
@@ -185,7 +197,14 @@
   font-weight: 500;
   color: var(--color-text-secondary);
   cursor: pointer;
-  transition: all var(--duration-instant, 150ms) var(--ease-apple-smooth);
+  transition:
+    color var(--duration-instant, 150ms) var(--ease-apple-smooth),
+    background-color var(--duration-instant, 150ms) var(--ease-apple-smooth),
+    border-color var(--duration-instant, 150ms) var(--ease-apple-smooth),
+    box-shadow var(--duration-instant, 150ms) var(--ease-apple-smooth),
+    opacity var(--duration-instant, 150ms) var(--ease-apple-smooth),
+    transform var(--duration-instant, 150ms) var(--ease-apple-smooth),
+    border-bottom-color var(--duration-instant, 150ms) var(--ease-apple-smooth);
 
   &:hover {
     color: var(--apple-gray-900, #212121);
@@ -265,7 +284,13 @@
   background: var(--color-surface-elevated);
   border: 2px solid transparent;
   border-radius: 8px;
-  transition: all var(--duration-instant, 150ms) var(--ease-apple-bounce);
+  transition:
+    color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    background-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    border-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    box-shadow var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    opacity var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    transform var(--duration-instant, 150ms) var(--ease-apple-bounce);
   cursor: move;
 
   &:hover {
@@ -344,7 +369,13 @@
   border-radius: 4px;
   font-size: 1rem;
   cursor: pointer;
-  transition: all var(--duration-instant, 150ms) var(--ease-apple-bounce);
+  transition:
+    color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    background-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    border-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    box-shadow var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    opacity var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    transform var(--duration-instant, 150ms) var(--ease-apple-bounce);
 
   &:hover {
     background: var(--apple-gray-50, var(--color-code-bg));
@@ -493,7 +524,14 @@
   border: 1px solid var(--apple-gray-300, #e0e0e0);
   border-radius: 4px;
   font-size: 0.875rem;
-  transition: all var(--duration-instant, 150ms) var(--ease-apple-smooth);
+  transition:
+    color var(--duration-instant, 150ms) var(--ease-apple-smooth),
+    background-color var(--duration-instant, 150ms) var(--ease-apple-smooth),
+    border-color var(--duration-instant, 150ms) var(--ease-apple-smooth),
+    box-shadow var(--duration-instant, 150ms) var(--ease-apple-smooth),
+    opacity var(--duration-instant, 150ms) var(--ease-apple-smooth),
+    transform var(--duration-instant, 150ms) var(--ease-apple-smooth),
+    outline var(--duration-instant, 150ms) var(--ease-apple-smooth);
 
   &:focus {
     outline: none;
@@ -514,7 +552,13 @@
   font-size: 0.875rem;
   color: var(--apple-gray-700, #616161);
   cursor: pointer;
-  transition: all var(--duration-instant, 150ms) var(--ease-apple-bounce);
+  transition:
+    color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    background-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    border-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    box-shadow var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    opacity var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    transform var(--duration-instant, 150ms) var(--ease-apple-bounce);
 
   &:hover {
     border-color: var(--color-primary);
@@ -555,7 +599,13 @@
     border: 1px solid var(--apple-gray-300, #e0e0e0);
     border-radius: 6px;
     font-size: 1rem;
-    transition: all var(--duration-instant, 150ms) var(--ease-apple-smooth);
+    transition:
+      color var(--duration-instant, 150ms) var(--ease-apple-smooth),
+      background-color var(--duration-instant, 150ms) var(--ease-apple-smooth),
+      border-color var(--duration-instant, 150ms) var(--ease-apple-smooth),
+      box-shadow var(--duration-instant, 150ms) var(--ease-apple-smooth),
+      opacity var(--duration-instant, 150ms) var(--ease-apple-smooth),
+      transform var(--duration-instant, 150ms) var(--ease-apple-smooth);
 
     &:focus {
       outline: none;
@@ -589,7 +639,13 @@
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all var(--duration-instant, 150ms) var(--ease-apple-bounce);
+  transition:
+    color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    background-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    border-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    box-shadow var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    opacity var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    transform var(--duration-instant, 150ms) var(--ease-apple-bounce);
 
   &:hover:not(:disabled) {
     background: var(--apple-gray-50, var(--color-code-bg));
@@ -628,7 +684,13 @@
   border: 1px solid var(--apple-gray-200, #e0e0e0);
   border-radius: 6px;
   cursor: pointer;
-  transition: all var(--duration-instant, 150ms) var(--ease-apple-bounce);
+  transition:
+    color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    background-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    border-color var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    box-shadow var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    opacity var(--duration-instant, 150ms) var(--ease-apple-bounce),
+    transform var(--duration-instant, 150ms) var(--ease-apple-bounce);
 
   &:hover {
     background: var(--apple-orange-50, #fff4e6);

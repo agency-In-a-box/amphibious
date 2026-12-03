@@ -312,7 +312,13 @@
   border: none;
   border-radius: var(--radius-full);
   cursor: pointer;
-  transition: all var(--duration-base) var(--ease-in-out);
+  transition:
+    color var(--duration-base) var(--ease-in-out),
+    background-color var(--duration-base) var(--ease-in-out),
+    border-color var(--duration-base) var(--ease-in-out),
+    box-shadow var(--duration-base) var(--ease-in-out),
+    opacity var(--duration-base) var(--ease-in-out),
+    transform var(--duration-base) var(--ease-in-out);
   white-space: nowrap;
   text-decoration: none;
 }
@@ -356,7 +362,13 @@
   border-radius: var(--radius-xl);
   padding: var(--space-8);
   box-shadow: var(--shadow-md);
-  transition: all var(--duration-base) var(--ease-out);
+  transition:
+    color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
 }
 
 .aiab-apple-card:hover {
@@ -529,7 +541,14 @@
   background: var(--apple-gray-100);
   border: 1px solid transparent;
   border-radius: var(--radius-lg);
-  transition: all var(--duration-fast) var(--ease-in-out);
+  transition:
+    color var(--duration-fast) var(--ease-in-out),
+    background-color var(--duration-fast) var(--ease-in-out),
+    border-color var(--duration-fast) var(--ease-in-out),
+    box-shadow var(--duration-fast) var(--ease-in-out),
+    opacity var(--duration-fast) var(--ease-in-out),
+    transform var(--duration-fast) var(--ease-in-out),
+    outline var(--duration-fast) var(--ease-in-out);
 }
 
 .aiab-apple-input:focus {

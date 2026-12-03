@@ -53,7 +53,14 @@
   border: 1px solid var(--color-gray-350);
   border-radius: 0.375rem;
   font-size: 0.875rem;
-  transition: all 0.2s;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    opacity 0.2s,
+    transform 0.2s,
+    outline 0.2s;
 
   &:focus {
     outline: none;
@@ -88,7 +95,13 @@
   background: white;
   font-size: 0.875rem;
   cursor: pointer;
-  transition: all 0.2s;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    opacity 0.2s,
+    transform 0.2s;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -135,7 +148,13 @@
 
     &.sortable {
       cursor: pointer;
-      transition: all 0.2s;
+      transition:
+        color 0.2s,
+        background-color 0.2s,
+        border-color 0.2s,
+        box-shadow 0.2s,
+        opacity 0.2s,
+        transform 0.2s;
 
       &:hover {
         background: var(--color-gray-150);
@@ -269,7 +288,13 @@
   color: var(--color-gray-550);
   cursor: pointer;
   border-radius: 0.25rem;
-  transition: all 0.2s;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    opacity 0.2s,
+    transform 0.2s;
 
   &:hover {
     background: var(--color-gray-150);
@@ -342,7 +367,13 @@
   border-radius: 0.375rem;
   font-size: 0.875rem;
   cursor: pointer;
-  transition: all 0.2s;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    opacity 0.2s,
+    transform 0.2s;
   color: var(--color-gray-750);
 
   &:hover:not(:disabled) {
