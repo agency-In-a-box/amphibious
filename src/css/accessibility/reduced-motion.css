@@ -9,12 +9,37 @@
 
 @media (prefers-reduced-motion: reduce) {
   /* source: apple-design-system.css */
-  .aiab-apple-link,
-  .aiab-apple-nav-logo,
-  .aiab-apple-nav-item,
-  .aiab-apple-button,
-  .aiab-apple-card,
-  .aiab-apple-input {
+  html .aiab-apple-link,
+  html .aiab-apple-nav-logo,
+  html .aiab-apple-nav-item,
+  html .aiab-apple-button,
+  html .aiab-apple-card,
+  html .aiab-apple-input {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+  }
+
+  /* source: apple-refinements.css */
+  html .aiab-btn,
+  html .aiab-btn:hover,
+  html .aiab-btn:active,
+  html .aiab-form-control,
+  html .aiab-form-control:focus,
+  html .aiab-modal,
+  html .aiab-overlay,
+  html .aiab-drawer,
+  html .aiab-dropdown-menu,
+  html .aiab-skeleton,
+  html .aiab-loading,
+  html .aiab-btn-loading::after,
+  html .aiab-card,
+  html .aiab-img-hover img,
+  html .aiab-gallery-item img,
+  html .aiab-nav-link,
+  html .aiab-badge {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -23,9 +48,9 @@
   }
 
   /* source: atoms/avatar.css */
-  .aiab-avatar-group .aiab-avatar,
-  .aiab-avatar--placeholder,
-  .aiab-avatar--clickable {
+  html .aiab-avatar-group .aiab-avatar,
+  html .aiab-avatar--placeholder,
+  html .aiab-avatar--clickable {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -34,8 +59,19 @@
   }
 
   /* source: atoms/badges.css */
-  .aiab-badge,
-  .aiab-badge-pulse {
+  html .aiab-badge,
+  html .aiab-badge-pulse {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+  }
+
+  /* source: atoms/buttons.css */
+  html .aiab-button,
+  html .aiab-btn:active:not(:disabled, [aria-disabled="true"]),
+  html .aiab-button:active:not(:disabled, [aria-disabled="true"]) {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -44,9 +80,41 @@
   }
 
   /* source: atoms/icon-buttons.css */
-  .aiab-icon-button,
-  .aiab-icon-button:active,
-  .aiab-btn-icon {
+  html .aiab-icon-button,
+  html .aiab-icon-button:active,
+  html .aiab-btn-icon {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+  }
+
+  /* source: atoms/icons.css */
+  html .aiab-rating .aiab-icon,
+  html .aiab-social-icon,
+  html .aiab-icon--loading.aiab-icon--spin {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+  }
+
+  /* source: atoms/skeleton.css */
+  html .aiab-skeleton--wave::after,
+  html .aiab-skeleton--fast::after,
+  html .aiab-skeleton--slow::after {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+  }
+
+  /* source: atoms/spinners.css */
+  html .aiab-spinner-dots::before,
+  html .aiab-spinner-dots::after {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -55,12 +123,22 @@
   }
 
   /* source: atoms/switch.css */
-  .aiab-switch-slider,
-  .aiab-switch-slider::before,
-  .aiab-switch--labeled .aiab-switch-slider::after,
-  .aiab-switch--icons .aiab-switch-slider::after,
-  .aiab-switch--loading .aiab-switch-slider::before,
-  .aiab-switch-group-item {
+  html .aiab-switch-slider,
+  html .aiab-switch-slider::before,
+  html .aiab-switch--labeled .aiab-switch-slider::after,
+  html .aiab-switch--icons .aiab-switch-slider::after,
+  html .aiab-switch--loading .aiab-switch-slider::before,
+  html .aiab-switch-group-item {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+  }
+
+  /* source: dark-mode.css */
+  html .aiab-dark-mode-toggle,
+  html .aiab-dark-mode-toggle svg {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -69,8 +147,8 @@
   }
 
   /* source: forms-qa-fixes.css */
-  .aiab-btn,
-  .aiab-button {
+  html .aiab-btn,
+  html .aiab-button {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -79,7 +157,7 @@
   }
 
   /* source: forms/validation-states.css */
-  .aiab-validation-indicator.aiab-loading {
+  html .aiab-validation-indicator.aiab-loading {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -88,13 +166,25 @@
   }
 
   /* source: molecules/accordion.css */
-  .aiab-accordion-header,
-  .aiab-accordion-header::after,
-  .aiab-accordion-icon,
-  .aiab-accordion-content,
-  .aiab-accordion--no-animation .aiab-accordion-content,
-  .aiab-accordion--no-animation .aiab-accordion-header::after,
-  .aiab-accordion--no-animation .aiab-accordion-icon {
+  html .aiab-accordion-header,
+  html .aiab-accordion-header::after,
+  html .aiab-accordion-icon,
+  html .aiab-accordion-content,
+  html .aiab-accordion--no-animation .aiab-accordion-content,
+  html .aiab-accordion--no-animation .aiab-accordion-header::after,
+  html .aiab-accordion--no-animation .aiab-accordion-icon {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+  }
+
+  /* source: molecules/alerts.css */
+  html .aiab-toast-container--top-left .aiab-toast,
+  html .aiab-toast-container--bottom-left .aiab-toast,
+  html .aiab-toast-container--top-left .aiab-toast--dismissing,
+  html .aiab-toast-container--bottom-left .aiab-toast--dismissing {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -103,13 +193,13 @@
   }
 
   /* source: molecules/dropdown.css */
-  .aiab-dropdown.open .aiab-dropdown-menu,
-  .aiab-dropdown-select,
-  .aiab-dropdown-select::after,
-  .aiab-dropdown-item,
-  .aiab-dropdown-tag-remove,
-  .aiab-dropdown--loading .aiab-dropdown-select::after,
-  .aiab-dropdown--top .aiab-dropdown-menu {
+  html .aiab-dropdown.open .aiab-dropdown-menu,
+  html .aiab-dropdown-select,
+  html .aiab-dropdown-select::after,
+  html .aiab-dropdown-item,
+  html .aiab-dropdown-tag-remove,
+  html .aiab-dropdown--loading .aiab-dropdown-select::after,
+  html .aiab-dropdown--top .aiab-dropdown-menu {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -118,18 +208,18 @@
   }
 
   /* source: molecules/pears.css */
-  ul.aiab-stats li a,
-  ul.aiab-stats li .aiab-stat-value,
-  .aiab-stat-card,
-  .aiab-slats li a,
-  .aiab-slats li h3,
-  .aiab-slats li h4,
-  .aiab-slats.image li img,
-  .aiab-slats--with-image li img,
-  ul.aiab-slats.aiab-slats--cards li,
-  ol.aiab-slats.aiab-slats--cards li,
-  .aiab-slats.aiab-slats--cards li,
-  .aiab-content-with-aside aside a {
+  html ul.aiab-stats li a,
+  html ul.aiab-stats li .aiab-stat-value,
+  html .aiab-stat-card,
+  html .aiab-slats li a,
+  html .aiab-slats li h3,
+  html .aiab-slats li h4,
+  html .aiab-slats.image li img,
+  html .aiab-slats--with-image li img,
+  html ul.aiab-slats.aiab-slats--cards li,
+  html ol.aiab-slats.aiab-slats--cards li,
+  html .aiab-slats.aiab-slats--cards li,
+  html .aiab-content-with-aside aside a {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -138,8 +228,8 @@
   }
 
   /* source: molecules/progress.css */
-  .aiab-progress-bar,
-  .aiab-progress-bar-animated {
+  html .aiab-progress-bar,
+  html .aiab-progress-bar-animated {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -148,13 +238,13 @@
   }
 
   /* source: molecules/search-bar.css */
-  .aiab-search-bar-input,
-  .aiab-search-bar-clear,
-  .aiab-search-bar-spinner,
-  .aiab-search-bar--open .aiab-search-bar-dropdown,
-  .aiab-search-bar-item,
-  .aiab-search-bar-button,
-  .aiab-search-bar-category {
+  html .aiab-search-bar-input,
+  html .aiab-search-bar-clear,
+  html .aiab-search-bar-spinner,
+  html .aiab-search-bar--open .aiab-search-bar-dropdown,
+  html .aiab-search-bar-item,
+  html .aiab-search-bar-button,
+  html .aiab-search-bar-category {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -163,8 +253,8 @@
   }
 
   /* source: molecules/tags.css */
-  .aiab-tag,
-  .aiab-tag-remove {
+  html .aiab-tag,
+  html .aiab-tag-remove {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -173,17 +263,92 @@
   }
 
   /* source: molecules/toast.css */
-  .aiab-toast,
-  .aiab-toast__close,
-  .aiab-toast__progress,
-  .aiab-toast-container--top-left .aiab-toast,
-  .aiab-toast-container--bottom-left .aiab-toast,
-  .aiab-toast-container--top-center .aiab-toast,
-  .aiab-toast-container--bottom-center .aiab-toast,
-  .aiab-toast--exiting,
-  .aiab-toast-container--top-left .aiab-toast--exiting,
-  .aiab-toast-container--bottom-left .aiab-toast--exiting,
-  .aiab-toast__action {
+  html .aiab-toast,
+  html .aiab-toast__close,
+  html .aiab-toast__progress,
+  html .aiab-toast-container--top-left .aiab-toast,
+  html .aiab-toast-container--bottom-left .aiab-toast,
+  html .aiab-toast-container--top-center .aiab-toast,
+  html .aiab-toast-container--bottom-center .aiab-toast,
+  html .aiab-toast--exiting,
+  html .aiab-toast-container--top-left .aiab-toast--exiting,
+  html .aiab-toast-container--bottom-left .aiab-toast--exiting,
+  html .aiab-toast__action {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+  }
+
+  /* source: navigation-unified.css */
+  html .aiab-site-nav a,
+  html .aiab-site-nav::after,
+  html .aiab-nav-toggle-icon,
+  html .aiab-nav-toggle-icon::before,
+  html .aiab-nav-toggle-icon::after,
+  html .aiab-horizontal > li > a,
+  html .aiab-horizontal > li:hover > ul,
+  html .aiab-horizontal > li:focus-within > ul,
+  html .aiab-horizontal > li > a:focus + ul,
+  html .aiab-horizontal > li.aiab-is-expanded > ul,
+  html .aiab-horizontal > li:has(> ul) > a::after,
+  html .aiab-horizontal ul,
+  html .aiab-horizontal ul > li:hover > ul,
+  html .aiab-horizontal ul > li:focus-within > ul,
+  html .aiab-horizontal ul > li > a:focus + ul,
+  html .aiab-horizontal ul > li.aiab-is-expanded > ul,
+  html .aiab-horizontal > li[aria-haspopup="true"] > a::after,
+  html .aiab-horizontal,
+  html .aiab-horizontal li:has(> ul) > a::after,
+  html .aiab-horizontal li[aria-haspopup="true"] > a::after {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+  }
+
+  /* source: organisms/app-shell.css */
+  html .aiab-app-shell__header-nav button,
+  html .aiab-app-shell__section-header,
+  html .aiab-app-shell__section-toggle {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+  }
+
+  /* source: organisms/breadcrumbs.css */
+  html .aiab-breadcrumb .aiab-breadcrumb__link,
+  html .aiab-breadcrumb--ellipsis .aiab-breadcrumb__ellipsis,
+  html .aiab-breadcrumb__dropdown-item,
+  html .aiab-breadcrumb__item--loading::after {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+  }
+
+  /* source: organisms/carousel.css */
+  html .aiab-carousel--cards .splide__slide,
+  html .aiab-carousel--progress .splide__pagination .splide__pagination__page,
+  html .aiab-carousel--thumbnails .splide__slide,
+  html .aiab-carousel--thumbnails .splide__slide img {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+  }
+
+  /* source: organisms/color-picker.css */
+  html .aiab-color-picker,
+  html .aiab-eyedropper-btn,
+  html .aiab-tab-btn,
+  html .aiab-input-group input {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -192,14 +357,14 @@
   }
 
   /* source: organisms/data-table.css */
-  .aiab-data-table-search__input,
-  .aiab-data-table-filter,
-  .aiab-data-table th.sortable,
-  .aiab-data-table tbody tr,
-  .aiab-data-table__action,
-  .aiab-data-table__expand-toggle,
-  .aiab-data-table-pagination__button,
-  .aiab-data-table--loading::after {
+  html .aiab-data-table-search__input,
+  html .aiab-data-table-filter,
+  html .aiab-data-table th.sortable,
+  html .aiab-data-table tbody tr,
+  html .aiab-data-table__action,
+  html .aiab-data-table__expand-toggle,
+  html .aiab-data-table-pagination__button,
+  html .aiab-data-table--loading::after {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -208,15 +373,15 @@
   }
 
   /* source: organisms/datepicker.css */
-  .aiab-datepicker-input,
-  .aiab-datepicker.open .aiab-datepicker-dropdown,
-  .aiab-datepicker-nav-button,
-  .aiab-datepicker-day,
-  .aiab-datepicker-month-option,
-  .aiab-datepicker-year-option,
-  .aiab-datepicker-time-period-btn,
-  .aiab-datepicker-today-btn,
-  .aiab-datepicker-clear-btn {
+  html .aiab-datepicker-input,
+  html .aiab-datepicker.open .aiab-datepicker-dropdown,
+  html .aiab-datepicker-nav-button,
+  html .aiab-datepicker-day,
+  html .aiab-datepicker-month-option,
+  html .aiab-datepicker-year-option,
+  html .aiab-datepicker-time-period-btn,
+  html .aiab-datepicker-today-btn,
+  html .aiab-datepicker-clear-btn {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -225,14 +390,14 @@
   }
 
   /* source: organisms/file-upload.css */
-  .aiab-file-upload-zone,
-  .aiab-file-upload-zone--drag-active .aiab-file-upload-icon,
-  .aiab-file-upload-icon,
-  .aiab-file-upload-button,
-  .aiab-file-upload-item,
-  .aiab-file-upload-progress-bar,
-  .aiab-file-upload-progress-bar::after,
-  .aiab-file-upload-remove {
+  html .aiab-file-upload-zone,
+  html .aiab-file-upload-zone--drag-active .aiab-file-upload-icon,
+  html .aiab-file-upload-icon,
+  html .aiab-file-upload-button,
+  html .aiab-file-upload-item,
+  html .aiab-file-upload-progress-bar,
+  html .aiab-file-upload-progress-bar::after,
+  html .aiab-file-upload-remove {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -241,10 +406,115 @@
   }
 
   /* source: organisms/footer.css */
-  .aiab-footer a,
-  .aiab-footer__newsletter-button,
-  .aiab-footer__social-link,
-  .aiab-footer__back-to-top {
+  html .aiab-footer a,
+  html .aiab-footer__newsletter-button,
+  html .aiab-footer__social-link,
+  html .aiab-footer__back-to-top {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+  }
+
+  /* source: organisms/form-builder.css */
+  html .aiab-tab-btn,
+  html .aiab-form-builder .aiab-form-field,
+  html .aiab-field-actions,
+  html .aiab-switch,
+  html .aiab-switch-slider,
+  html .aiab-add-condition-btn,
+  html .aiab-form-group input,
+  html .aiab-form-group textarea,
+  html .aiab-form-group select,
+  html .aiab-step-btn,
+  html .aiab-template-item {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+  }
+
+  /* source: organisms/forms.css */
+  html input[type="text"],
+  html input[type="password"],
+  html input[type="email"],
+  html input[type="number"],
+  html input[type="search"],
+  html input[type="tel"],
+  html input[type="url"],
+  html input[type="date"],
+  html input[type="datetime-local"],
+  html input[type="month"],
+  html input[type="week"],
+  html input[type="time"],
+  html input[type="color"],
+  html input[type="file"]::file-selector-button {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+  }
+
+  /* source: organisms/modal.css */
+  html .aiab-modal_overlay,
+  html .aiab-modal__close,
+  html .aiab-modal--fade-in .aiab-modal__dialog,
+  html .aiab-modal--slide-down .aiab-modal__dialog,
+  html .aiab-modal--zoom-in .aiab-modal__dialog,
+  html .aiab-modal__spinner {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+  }
+
+  /* source: organisms/pagination.css */
+  html .aiab-pagination__link,
+  html .aiab-pagination__current,
+  html .aiab-pagination__jump-button {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+  }
+
+  /* source: organisms/sidebar.css */
+  html .aiab-sidebar--collapsed .aiab-sidebar__link::before,
+  html .aiab-sidebar__brand,
+  html .aiab-sidebar__brand-text,
+  html .aiab-sidebar__toggle,
+  html .aiab-sidebar__toggle-icon,
+  html .aiab-sidebar__section-title,
+  html .aiab-sidebar__link,
+  html .aiab-sidebar__icon,
+  html .aiab-sidebar__text,
+  html .aiab-sidebar__badge,
+  html .aiab-sidebar__item--dropdown .aiab-sidebar__link::after,
+  html .aiab-sidebar__user,
+  html .aiab-sidebar__user-info,
+  html .aiab-sidebar__overlay,
+  html .aiab-sidebar-layout__content,
+  html .aiab-sidebar--mobile.aiab-sidebar--open,
+  html .aiab-sidebar--mobile.aiab-sidebar--closing {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+  }
+
+  /* source: organisms/steps.css */
+  html .aiab-steps__item:not(:last-child)::after,
+  html .aiab-steps__circle,
+  html .aiab-steps__title,
+  html .aiab-steps--progress::before,
+  html .aiab-steps__item--loading .aiab-steps__circle::after,
+  html .aiab-steps--labels .aiab-steps__item {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -253,7 +523,7 @@
   }
 
   /* source: organisms/tables.css */
-  .aiab-table-sortable th::after {
+  html .aiab-table-sortable th::after {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -261,9 +531,10 @@
     animation-iteration-count: 1;
   }
 
-  /* source: pages/examples.css */
-  .aiab-example-card,
-  .aiab-example-card > a {
+  /* source: organisms/tabs.css */
+  html .aiab-tabs__button,
+  html .aiab-tabs__button--loading::after,
+  html .aiab-tabs__panel {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -271,18 +542,12 @@
     animation-iteration-count: 1;
   }
 
-  /* source: pages/home.css */
-  .aiab-feature-card,
-  .aiab-cta-buttons a {
-    transition-duration: 0.01ms;
-    transition-delay: 0s;
-    animation-duration: 0.01ms;
-    animation-delay: 0s;
-    animation-iteration-count: 1;
-  }
-
-  /* source: pages/updates-section-fix.css */
-  .aiab-slats--with-image a {
+  /* source: organisms/timeline.css */
+  html .aiab-timeline-track,
+  html .aiab-event-links a,
+  html .aiab-expand-btn,
+  html .aiab-filter-btn,
+  html .aiab-zoom-btn {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -291,15 +556,15 @@
   }
 
   /* source: premium-design-system.css */
-  .aiab-btn-premium,
-  .aiab-btn-premium:active,
-  .aiab-btn-ghost,
-  .aiab-btn-ghost::before,
-  .aiab-card-premium,
-  .aiab-image-frame,
-  .aiab-image-frame img,
-  .aiab-link-animated,
-  .aiab-link-animated::after {
+  html .aiab-btn-premium,
+  html .aiab-btn-premium:active,
+  html .aiab-btn-ghost,
+  html .aiab-btn-ghost::before,
+  html .aiab-card-premium,
+  html .aiab-image-frame,
+  html .aiab-image-frame img,
+  html .aiab-link-animated,
+  html .aiab-link-animated::after {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;
@@ -308,9 +573,9 @@
   }
 
   /* source: typography.css */
-  body,
-  a,
-  a:visited {
+  html body,
+  html a,
+  html a:visited {
     transition-duration: 0.01ms;
     transition-delay: 0s;
     animation-duration: 0.01ms;

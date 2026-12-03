@@ -5,7 +5,13 @@
 import { describe, expect, it } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
-import { animatedSelectors, generate, OUTPUT } from '../scripts/generate-reduced-motion.js';
+import {
+  animatedSelectors,
+  generate,
+  generatePages,
+  OUTPUT,
+  OUTPUT_PAGES,
+} from '../scripts/generate-reduced-motion.js';
 
 const CSS_DIR = join(import.meta.dir, '../src/css');
 const read = (path: string) => readFileSync(path, 'utf8');
@@ -25,8 +31,12 @@ describe('reduced motion', () => {
     expect(read(OUTPUT)).toBe(generate());
   });
 
+  it('the generated pages stylesheet is current (run: bun run generate:reduced-motion)', () => {
+    expect(read(OUTPUT_PAGES)).toBe(generatePages());
+  });
+
   it('every stylesheet that animates is covered, by itself or by the generated file', () => {
-    const generated = read(OUTPUT);
+    const generated = read(OUTPUT) + read(OUTPUT_PAGES);
     const uncovered = cssFiles()
       .filter((file) => file !== OUTPUT)
       .filter((file) => {
@@ -35,7 +45,8 @@ describe('reduced motion', () => {
         return (
           animates &&
           !css.includes('prefers-reduced-motion') &&
-          !generated.includes(`source: ${name(file)} */`)
+          !generated.includes(`source: ${name(file)} */`) &&
+          !generated.includes(`source: src/css/${name(file)} */`)
         );
       })
       .map(name);

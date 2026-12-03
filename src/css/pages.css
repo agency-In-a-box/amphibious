@@ -17,3 +17,6 @@
 @import "./pages/home-dark-mode.css";
 @import "./pages/home-dark-fixes.css";
 @import "./pages/light-mode-fixes.css";
+
+/* Reduced motion for the docs/demo pages (generated) */
+@import "./pages/reduced-motion-pages.css";
