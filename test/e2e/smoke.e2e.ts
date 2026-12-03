@@ -204,6 +204,59 @@ test.describe('behaviour', () => {
     });
   }
 
+  test('nothing animates visibly when the visitor asks for reduced motion', async ({ browser }) => {
+    test.setTimeout(240_000);
+    const context = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    const problems: string[] = [];
+    for (const path of pages.filter((p) => p !== '/404')) {
+      await page.goto(path, { waitUntil: 'networkidle' });
+      const still = await page.evaluate(() => {
+        const longest = (value: string) =>
+          Math.max(
+            ...value
+              .split(',')
+              .map((v) => Number.parseFloat(v) * (v.trim().endsWith('ms') ? 0.001 : 1)),
+          );
+        const out: string[] = [];
+        for (const el of document.querySelectorAll('*')) {
+          const cs = getComputedStyle(el);
+          const t = cs.transitionProperty === 'none' ? 0 : longest(cs.transitionDuration);
+          const a = cs.animationName === 'none' ? 0 : longest(cs.animationDuration);
+          // Spinners deliberately keep one slow turn so loading stays visible
+          if ((t > 0.01 || a > 0.01) && !/spinner/.test(String(el.className))) {
+            out.push(
+              `${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} (transition ${t}s, animation ${a}s)`,
+            );
+          }
+        }
+        return out;
+      });
+      for (const s of new Set(still)) problems.push(`${path}: ${s}`);
+    }
+    await context.close();
+    expect(problems, problems.join('\n')).toEqual([]);
+  });
+
+  test('the form builder demo loads a sample, switches tabs and loads a template', async ({
+    page,
+  }) => {
+    const errors = watch(page);
+    await page.goto('/examples/form-builder-demo');
+    const fields = page.locator('.aiab-form-builder-canvas .aiab-form-field');
+    await expect(fields).toHaveCount(0);
+
+    await page.getByRole('button', { name: 'Load Sample' }).click();
+    await expect(fields).not.toHaveCount(0);
+
+    await page.locator('button.demo-tab[data-tab="templates"]').click();
+    await expect(page.locator('#templates')).toBeVisible();
+    await page.locator('.template-btn').first().click();
+    await expect(page.locator('#builder')).toBeVisible();
+    await expect(fields).not.toHaveCount(0);
+    expect(errors, errors.join('\n')).toEqual([]);
+  });
+
   test('robots.txt and sitemap.xml are published and list the pages', async ({ request }) => {
     const robots = await request.get('/robots.txt');
     expect(robots.status()).toBe(200);
