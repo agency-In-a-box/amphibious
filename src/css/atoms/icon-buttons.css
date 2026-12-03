@@ -12,7 +12,8 @@
   --icon-button-size-small: 2rem;
   --icon-button-size-large: 3rem;
   --icon-button-border-radius: 0.375rem;
-  --icon-button-transition: all 0.15s ease;
+  --icon-button-transition:
+    color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
 
   /* Icon Button Colors */
   --icon-button-bg: transparent;

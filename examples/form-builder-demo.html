@@ -240,7 +240,7 @@ const builder = new FormBuilder(document.getElementById('formBuilder'), {
 });
 
 <span class="code-comment">// Load existing form</span>
-builder.loadForm(existingFormData);
+builder.setFormData(existingFormData);
 
 <span class="code-comment">// Get form configuration</span>
 const config = builder.getFormData();
@@ -372,14 +372,14 @@ const complexCondition = {
         const tabName = tab.dataset.tab;
 
         // Update active tab
-        document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
+        document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('aiab-active'));
+        tab.classList.add('aiab-active');
 
         // Update content
         document.querySelectorAll('.demo-content').forEach(content => {
-          content.classList.remove('active');
+          content.classList.remove('aiab-active');
         });
-        document.getElementById(tabName).classList.add('active');
+        document.getElementById(tabName).classList.add('aiab-active');
       });
     });
 
@@ -449,7 +449,7 @@ const complexCondition = {
         ]
       };
 
-      formBuilder.loadForm(sampleForm);
+      formBuilder.setFormData(sampleForm);
       showToast('Sample form loaded');
     }
 
@@ -472,7 +472,7 @@ const complexCondition = {
         reader.onload = (e) => {
           try {
             const data = JSON.parse(e.target.result);
-            formBuilder.loadForm(data);
+            formBuilder.setFormData(data);
             showToast('Form imported successfully');
           } catch (error) {
             showToast('Invalid JSON file', 'error');
@@ -558,7 +558,7 @@ const complexCondition = {
       };
 
       if (templates[type]) {
-        formBuilder.loadForm(templates[type]);
+        formBuilder.setFormData(templates[type]);
         // Switch to builder tab
         document.querySelector('[data-tab="builder"]').click();
         showToast(`${type.charAt(0).toUpperCase() + type.slice(1)} template loaded`);
