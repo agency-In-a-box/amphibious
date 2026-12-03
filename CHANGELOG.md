@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.1] - 2026-12-03
+
 ### Added
 
 - **Reduced motion now covers the docs and demo pages**: the generator also reads `docs/`, `examples/`, `demos/`, `src/css/pages/` and inline `<style>` blocks and writes `src/css/pages/reduced-motion-pages.css`. Coverage is tracked per selector and per kind (a block that stops a transition but not an animation no longer counts), and generated selectors carry an `html ` prefix so they win regardless of load order. Elements still animating under reduced motion across the whole site: 2,662 to 5 (the spinners, which keep one slow turn on purpose). A browser test enforces it

@@ -100,7 +100,7 @@ export {
 } from './utils/sanitize';
 
 /** Semantic version of the Amphibious library. */
-export const VERSION = '2.3.0';
+export const VERSION = '2.3.1';
 
 // Extend window interface for global utilities
 declare global {
