@@ -66,6 +66,18 @@ describe('reduced motion', () => {
   });
 });
 
+describe('transitions', () => {
+  it('no library stylesheet transitions `all` (it animates layout properties too)', () => {
+    const offenders = cssFiles()
+      .filter((file) => file !== OUTPUT)
+      .filter((file) =>
+        /transition(-property)?\s*:\s*all\b/.test(read(file).replace(/\/\*[\s\S]*?\*\//g, '')),
+      )
+      .map(name);
+    expect(offenders).toEqual([]);
+  });
+});
+
 describe('materials', () => {
   it('every stylesheet with backdrop-filter handles prefers-reduced-transparency', () => {
     const missing = cssFiles()
