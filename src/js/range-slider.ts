@@ -13,6 +13,8 @@
  * - Vertical orientation option
  */
 
+import { isPrimaryPress, startDrag } from '../utils/pointer-drag';
+
 /** Orientation of the range slider track. */
 export type RangeSliderOrientation = 'horizontal' | 'vertical';
 
@@ -165,9 +167,8 @@ class RangeSlider {
   private trackRect!: DOMRect;
   private resizeTimer?: ReturnType<typeof setTimeout>;
 
-  // Drag event handlers stored for removal
-  private moveHandler?: EventListener;
-  private endHandler?: EventListener;
+  // Ends the drag in progress, if any
+  private stopDrag?: () => void;
 
   constructor(element: HTMLInputElement, options: RangeSliderOptions = {}) {
     this.element = element;
@@ -460,22 +461,13 @@ class RangeSlider {
   }
 
   private attachHandleEvents(handle: HTMLDivElement, type: HandleType): void {
-    // Mouse events
-    const mouseDownHandler = (e: Event): void => this.handleStart(e, type);
-    handle.addEventListener('mousedown', mouseDownHandler);
-    this.handlers.set(`${type}-mousedown`, {
+    // One pointer path for mouse, touch and pen
+    const pointerDownHandler = (e: Event): void => this.handleStart(e as PointerEvent, type);
+    handle.addEventListener('pointerdown', pointerDownHandler);
+    this.handlers.set(`${type}-pointerdown`, {
       element: handle,
-      type: 'mousedown',
-      handler: mouseDownHandler,
-    });
-
-    // Touch events
-    const touchStartHandler = (e: Event): void => this.handleStart(e, type);
-    handle.addEventListener('touchstart', touchStartHandler, { passive: false });
-    this.handlers.set(`${type}-touchstart`, {
-      element: handle,
-      type: 'touchstart',
-      handler: touchStartHandler,
+      type: 'pointerdown',
+      handler: pointerDownHandler,
     });
 
     // Focus events for accessibility
@@ -499,7 +491,8 @@ class RangeSlider {
     });
   }
 
-  private handleStart(e: Event, handleType: HandleType): void {
+  private handleStart(e: PointerEvent, handleType: HandleType): void {
+    if (!isPrimaryPress(e)) return;
     e.preventDefault();
     e.stopPropagation();
 
@@ -513,21 +506,10 @@ class RangeSlider {
     // Get track dimensions
     this.trackRect = this.track.getBoundingClientRect();
 
-    // Attach move and end events
-    const moveHandler = (e: Event): void => this.handleMove(e);
-    const endHandler = (e: Event): void => this.handleEnd(e);
-
-    if (e.type === 'mousedown') {
-      document.addEventListener('mousemove', moveHandler);
-      document.addEventListener('mouseup', endHandler);
-    } else {
-      document.addEventListener('touchmove', moveHandler, { passive: false });
-      document.addEventListener('touchend', endHandler);
-    }
-
-    // Store handlers for cleanup
-    this.moveHandler = moveHandler;
-    this.endHandler = endHandler;
+    this.stopDrag = startDrag(handle, e, {
+      onMove: (ev) => this.handleMove(ev),
+      onEnd: () => this.handleEnd(),
+    });
 
     // Trigger start callback
     if (this.options.onStart) {
@@ -536,9 +518,8 @@ class RangeSlider {
     }
   }
 
-  private handleMove(e: Event): void {
+  private handleMove(e: PointerEvent): void {
     if (!this.state.isDragging) return;
-    e.preventDefault();
 
     // Use RAF for smooth updates
     if (this.rafId) {
@@ -546,13 +527,7 @@ class RangeSlider {
     }
 
     this.rafId = requestAnimationFrame(() => {
-      const isTouchEvent = e.type.includes('touch');
-      const clientX = isTouchEvent
-        ? (e as TouchEvent).touches[0].clientX
-        : (e as MouseEvent).clientX;
-      const clientY = isTouchEvent
-        ? (e as TouchEvent).touches[0].clientY
-        : (e as MouseEvent).clientY;
+      const { clientX, clientY } = e;
 
       let percent: number;
       if (this.options.orientation === 'vertical') {
@@ -600,7 +575,7 @@ class RangeSlider {
     });
   }
 
-  private handleEnd(_e: Event): void {
+  private handleEnd(): void {
     if (!this.state.isDragging) return;
 
     this.state.isDragging = false;
@@ -614,15 +589,7 @@ class RangeSlider {
       this.handle.classList.remove('active');
     }
 
-    // Remove event listeners
-    if (this.moveHandler) {
-      document.removeEventListener('mousemove', this.moveHandler);
-      document.removeEventListener('touchmove', this.moveHandler);
-    }
-    if (this.endHandler) {
-      document.removeEventListener('mouseup', this.endHandler);
-      document.removeEventListener('touchend', this.endHandler);
-    }
+    this.stopDrag = undefined;
 
     // Cancel RAF
     if (this.rafId) {
@@ -1018,6 +985,9 @@ class RangeSlider {
   }
 
   public destroy(): void {
+    // End a drag in progress
+    this.stopDrag?.();
+
     // Cancel animation frame
     if (this.rafId) {
       cancelAnimationFrame(this.rafId);

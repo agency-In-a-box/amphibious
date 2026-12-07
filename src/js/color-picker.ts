@@ -13,6 +13,8 @@
  * - Accessible keyboard navigation
  */
 
+import { isPrimaryPress, startDrag } from '../utils/pointer-drag';
+
 /** Supported color output formats. */
 export type ColorFormat = 'hex' | 'rgb' | 'hsl';
 
@@ -513,31 +515,31 @@ export class ColorPicker {
     }
 
     // Spectrum interaction
-    const spectrumMouseDown: EventListener = (e) => this.handleSpectrumStart(e as MouseEvent);
-    this.spectrum.addEventListener('mousedown', spectrumMouseDown);
-    this.handlers.set('spectrum-mousedown', {
+    const spectrumPointerDown: EventListener = (e) => this.handleSpectrumStart(e as PointerEvent);
+    this.spectrum.addEventListener('pointerdown', spectrumPointerDown);
+    this.handlers.set('spectrum-pointerdown', {
       element: this.spectrum,
-      type: 'mousedown',
-      handler: spectrumMouseDown,
+      type: 'pointerdown',
+      handler: spectrumPointerDown,
     });
 
     // Hue slider interaction
-    const hueMouseDown: EventListener = (e) => this.handleHueStart(e as MouseEvent);
-    this.hueSlider.addEventListener('mousedown', hueMouseDown);
-    this.handlers.set('hue-mousedown', {
+    const huePointerDown: EventListener = (e) => this.handleHueStart(e as PointerEvent);
+    this.hueSlider.addEventListener('pointerdown', huePointerDown);
+    this.handlers.set('hue-pointerdown', {
       element: this.hueSlider,
-      type: 'mousedown',
-      handler: hueMouseDown,
+      type: 'pointerdown',
+      handler: huePointerDown,
     });
 
     // Alpha slider interaction
     if (this.alphaSlider) {
-      const alphaMouseDown: EventListener = (e) => this.handleAlphaStart(e as MouseEvent);
-      this.alphaSlider.addEventListener('mousedown', alphaMouseDown);
-      this.handlers.set('alpha-mousedown', {
+      const alphaPointerDown: EventListener = (e) => this.handleAlphaStart(e as PointerEvent);
+      this.alphaSlider.addEventListener('pointerdown', alphaPointerDown);
+      this.handlers.set('alpha-pointerdown', {
         element: this.alphaSlider,
-        type: 'mousedown',
-        handler: alphaMouseDown,
+        type: 'pointerdown',
+        handler: alphaPointerDown,
       });
     }
 
@@ -675,25 +677,20 @@ export class ColorPicker {
 
   // --- Spectrum interaction handlers ---
 
-  private handleSpectrumStart(e: MouseEvent): void {
+  private handleSpectrumStart(e: PointerEvent): void {
+    if (!isPrimaryPress(e)) return;
     e.preventDefault();
     this.state.isDragging = 'spectrum';
     this.handleSpectrumMove(e);
-
-    const moveHandler = (ev: MouseEvent): void => this.handleSpectrumMove(ev);
-    const upHandler = (): void => {
-      this.state.isDragging = false;
-      document.removeEventListener('mousemove', moveHandler as EventListener);
-      document.removeEventListener('mouseup', upHandler as EventListener);
-    };
-
-    document.addEventListener('mousemove', moveHandler as EventListener);
-    document.addEventListener('mouseup', upHandler as EventListener);
+    startDrag(this.spectrum, e, {
+      onMove: (ev) => this.handleSpectrumMove(ev),
+      onEnd: () => {
+        this.state.isDragging = false;
+      },
+    });
   }
 
-  private handleSpectrumMove(e: MouseEvent): void {
-    if (!this.state.isDragging && e.type === 'mousemove') return;
-
+  private handleSpectrumMove(e: PointerEvent): void {
     const rect = this.spectrum.getBoundingClientRect();
     const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
     const y = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
@@ -709,25 +706,20 @@ export class ColorPicker {
 
   // --- Hue slider handlers ---
 
-  private handleHueStart(e: MouseEvent): void {
+  private handleHueStart(e: PointerEvent): void {
+    if (!isPrimaryPress(e)) return;
     e.preventDefault();
     this.state.isDragging = 'hue';
     this.handleHueMove(e);
-
-    const moveHandler = (ev: MouseEvent): void => this.handleHueMove(ev);
-    const upHandler = (): void => {
-      this.state.isDragging = false;
-      document.removeEventListener('mousemove', moveHandler as EventListener);
-      document.removeEventListener('mouseup', upHandler as EventListener);
-    };
-
-    document.addEventListener('mousemove', moveHandler as EventListener);
-    document.addEventListener('mouseup', upHandler as EventListener);
+    startDrag(this.hueSlider, e, {
+      onMove: (ev) => this.handleHueMove(ev),
+      onEnd: () => {
+        this.state.isDragging = false;
+      },
+    });
   }
 
-  private handleHueMove(e: MouseEvent): void {
-    if (!this.state.isDragging && e.type === 'mousemove') return;
-
+  private handleHueMove(e: PointerEvent): void {
     const rect = this.hueSlider.getBoundingClientRect();
     const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
     const h = (x / rect.width) * 360;
@@ -738,25 +730,20 @@ export class ColorPicker {
 
   // --- Alpha slider handlers ---
 
-  private handleAlphaStart(e: MouseEvent): void {
+  private handleAlphaStart(e: PointerEvent): void {
+    if (!isPrimaryPress(e)) return;
     e.preventDefault();
     this.state.isDragging = 'alpha';
     this.handleAlphaMove(e);
-
-    const moveHandler = (ev: MouseEvent): void => this.handleAlphaMove(ev);
-    const upHandler = (): void => {
-      this.state.isDragging = false;
-      document.removeEventListener('mousemove', moveHandler as EventListener);
-      document.removeEventListener('mouseup', upHandler as EventListener);
-    };
-
-    document.addEventListener('mousemove', moveHandler as EventListener);
-    document.addEventListener('mouseup', upHandler as EventListener);
+    startDrag(this.alphaSlider!, e, {
+      onMove: (ev) => this.handleAlphaMove(ev),
+      onEnd: () => {
+        this.state.isDragging = false;
+      },
+    });
   }
 
-  private handleAlphaMove(e: MouseEvent): void {
-    if (!this.state.isDragging && e.type === 'mousemove') return;
-
+  private handleAlphaMove(e: PointerEvent): void {
     const rect = this.alphaSlider!.getBoundingClientRect();
     const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
     const a = x / rect.width;

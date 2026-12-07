@@ -153,6 +153,7 @@
 }
 
 .aiab-color-spectrum {
+  touch-action: none; /* the drag is ours, not the page's scroll */
   position: relative;
   width: 100%;
   height: 150px;
@@ -180,6 +181,7 @@
 }
 
 .aiab-hue-slider {
+  touch-action: none;
   position: relative;
   width: 100%;
   height: 12px;
@@ -217,6 +219,7 @@
 }
 
 .aiab-alpha-slider {
+  touch-action: none;
   position: relative;
   width: 100%;
   height: 12px;
