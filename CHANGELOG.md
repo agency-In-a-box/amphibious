@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Momentum on the horizontal timeline**: releasing a pan coasts to where the flick was heading, carrying the finger's speed (exponential projection into a critically damped spring). Grabbing a coasting timeline stops it where it is. A press only becomes a pan after 6px, so tapping an event still selects it, and the click that ends a pan no longer selects whatever is under the finger. Respects reduced motion (jumps to the end)
+- `src/utils/pointer-drag.ts` (`startDrag`, `project`, `rubberband`) and `src/utils/spring.ts` (`animateSpring`): small shared helpers, no new dependency
+
+### Changed
+
+- **Range slider, colour picker and timeline use Pointer Events** with pointer capture: one path for mouse, touch and pen, tracking continues outside the element, and no document-level listeners to leak. The colour picker's spectrum, hue and alpha now work with a finger (it had no touch handling). Draggable surfaces set `touch-action` so a drag is not taken over by page scroll
+
+### Fixed
+
+- **Range slider was unstyled**: its handle, ticks, scale, labels and tooltip CSS used `.range-slider-*` while the script creates `.aiab-range-slider-*`, so the handle rendered as a transparent, static, full-width block. Selectors now match
+
 ## [2.3.1] - 2026-12-03
 
 ### Added

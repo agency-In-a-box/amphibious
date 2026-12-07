@@ -282,6 +282,62 @@ test.describe('behaviour', () => {
     expect(problems, problems.join('\n')).toEqual([]);
   });
 
+  test('the range slider handle is visible and follows a mouse drag', async ({ page }) => {
+    const errors = watch(page);
+    await page.goto('/examples/advanced-components-demo');
+    const handle = page.locator('.aiab-range-slider-handle').first();
+    await handle.scrollIntoViewIfNeeded();
+    const box = await handle.boundingBox();
+    expect(box?.width, 'handle has no size: its CSS is not applied').toBeGreaterThan(8);
+    const value = () =>
+      page.evaluate(() => Number((document.getElementById('slider1') as HTMLInputElement).value));
+    const before = await value();
+    const x = (box?.x ?? 0) + (box?.width ?? 0) / 2;
+    const y = (box?.y ?? 0) + (box?.height ?? 0) / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 120, y + 300, { steps: 8 }); // leaves the handle: capture keeps tracking
+    await page.mouse.up();
+    expect(await value()).toBeGreaterThan(before);
+    expect(errors, errors.join('\n')).toEqual([]);
+  });
+
+  test('the colour spectrum follows a finger', async ({ browser }) => {
+    const context = await browser.newContext({
+      hasTouch: true,
+      viewport: { width: 1000, height: 900 },
+    });
+    const page = await context.newPage();
+    const errors = watch(page);
+    await page.goto('/examples/advanced-components-demo');
+    await page.evaluate(() =>
+      (
+        document.querySelector('.aiab-color-trigger, .aiab-color-picker-trigger') as HTMLElement
+      ).click(),
+    );
+    const spectrum = page.locator('.aiab-color-spectrum:visible').first();
+    const box = await spectrum.boundingBox();
+    if (!box) throw new Error('spectrum not visible');
+    const cdp = await context.newCDPSession(page);
+    const touch = (type: string, px: number, py: number) =>
+      cdp.send('Input.dispatchTouchEvent', {
+        type,
+        touchPoints: type === 'touchEnd' ? [] : [{ x: px, y: py }],
+      });
+    const cursor = () =>
+      page.evaluate(
+        () => (document.querySelector('.aiab-spectrum-cursor') as HTMLElement).style.left,
+      );
+    const before = await cursor();
+    await touch('touchStart', box.x + 10, box.y + 10);
+    await touch('touchMove', box.x + box.width / 2, box.y + box.height / 2);
+    await touch('touchMove', box.x + box.width - 10, box.y + box.height - 10);
+    await touch('touchEnd', 0, 0);
+    expect(await cursor()).not.toBe(before);
+    expect(errors, errors.join('\n')).toEqual([]);
+    await context.close();
+  });
+
   test('robots.txt and sitemap.xml are published and list the pages', async ({ request }) => {
     const robots = await request.get('/robots.txt');
     expect(robots.status()).toBe(200);

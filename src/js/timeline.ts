@@ -14,6 +14,9 @@
  * - Date range selection
  */
 
+import { isPrimaryPress, project, startDrag } from '../utils/pointer-drag';
+import { animateSpring } from '../utils/spring';
+
 /** Orientation of the timeline track. */
 export type TimelineOrientation = 'vertical' | 'horizontal';
 
@@ -231,6 +234,7 @@ interface HandlerEntry {
   element: HTMLElement | Document;
   type: string;
   handler: EventListener;
+  capture?: boolean;
 }
 
 /** Events grouped by their date string key. */
@@ -245,6 +249,7 @@ class Timeline {
   private state: TimelineState;
 
   // Resource tracking for cleanup
+  private cancelMomentum?: () => void;
   private handlers: Map<string, HandlerEntry>;
   private timers: Set<ReturnType<typeof setTimeout>>;
   private createdElements: Set<HTMLElement>;
@@ -901,71 +906,86 @@ class Timeline {
   }
 
   private attachPanEvents(): void {
-    let startX = 0;
-    let currentX = 0;
+    /** Finger travel before a press becomes a pan (a tap on an event stays a tap). */
+    const PAN_THRESHOLD = 6;
+    let pressX = 0;
     let startScroll = 0;
-    let isPanning = false;
+    let pressId: number | null = null;
 
-    const startHandler: EventListener = (e: Event) => {
-      isPanning = true;
-      startX = e.type.includes('mouse')
-        ? (e as MouseEvent).clientX
-        : (e as TouchEvent).touches[0].clientX;
+    const stopMomentum = (): void => {
+      this.cancelMomentum?.();
+      this.cancelMomentum = undefined;
+    };
+
+    const downHandler: EventListener = (e: Event) => {
+      const ev = e as PointerEvent;
+      if (!isPrimaryPress(ev)) return;
+      stopMomentum(); // grabbing a coasting timeline stops it where it is
+      pressId = ev.pointerId;
+      pressX = ev.clientX;
       startScroll = this.wrapper.scrollLeft;
-      this.wrapper.style.cursor = 'grabbing';
     };
 
     const moveHandler: EventListener = (e: Event) => {
-      if (!isPanning) return;
-      e.preventDefault();
+      const ev = e as PointerEvent;
+      if (pressId === null || ev.pointerId !== pressId) return;
+      if (Math.abs(ev.clientX - pressX) < PAN_THRESHOLD) return;
+      pressId = null;
 
-      currentX = e.type.includes('mouse')
-        ? (e as MouseEvent).clientX
-        : (e as TouchEvent).touches[0].clientX;
-      const diff = startX - currentX;
-      this.wrapper.scrollLeft = startScroll + diff;
+      // From here the pointer belongs to the pan: it tracks 1:1 from where it was grabbed
+      this.wrapper.style.cursor = 'grabbing';
+      this.wrapper.setAttribute('data-panning', '');
+      startDrag(this.wrapper, ev, {
+        onMove: (m) => {
+          this.wrapper.scrollLeft = startScroll + (pressX - m.clientX);
+        },
+        onEnd: (_m, velocity, cancelled) => {
+          this.wrapper.style.cursor = 'grab';
+          // The click that ends a pan must not select the event under the finger
+          setTimeout(() => this.wrapper.removeAttribute('data-panning'), 0);
+          if (cancelled) return;
+
+          // Coast to where the flick was heading, carrying its speed
+          const max = this.wrapper.scrollWidth - this.wrapper.clientWidth;
+          const from = this.wrapper.scrollLeft;
+          const to = Math.max(0, Math.min(max, from - project(velocity.x)));
+          this.cancelMomentum = animateSpring({
+            from,
+            to,
+            velocity: -velocity.x,
+            damping: 1,
+            response: 0.5,
+            onUpdate: (value) => {
+              this.wrapper.scrollLeft = value;
+            },
+          });
+        },
+      });
     };
 
-    const endHandler: EventListener = () => {
-      isPanning = false;
-      this.wrapper.style.cursor = 'grab';
+    const upHandler: EventListener = () => {
+      pressId = null;
+    };
+
+    const clickGuard: EventListener = (e: Event) => {
+      if (this.wrapper.hasAttribute('data-panning')) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
     };
 
     this.wrapper.style.cursor = 'grab';
 
-    this.wrapper.addEventListener('mousedown', startHandler);
-    this.wrapper.addEventListener('touchstart', startHandler);
-    document.addEventListener('mousemove', moveHandler);
-    document.addEventListener('touchmove', moveHandler);
-    document.addEventListener('mouseup', endHandler);
-    document.addEventListener('touchend', endHandler);
-
-    this.handlers.set('pan-start-mouse', {
-      element: this.wrapper,
-      type: 'mousedown',
-      handler: startHandler,
-    });
-    this.handlers.set('pan-start-touch', {
-      element: this.wrapper,
-      type: 'touchstart',
-      handler: startHandler,
-    });
-    this.handlers.set('pan-move-mouse', {
-      element: document,
-      type: 'mousemove',
-      handler: moveHandler,
-    });
-    this.handlers.set('pan-move-touch', {
-      element: document,
-      type: 'touchmove',
-      handler: moveHandler,
-    });
-    this.handlers.set('pan-end-mouse', { element: document, type: 'mouseup', handler: endHandler });
-    this.handlers.set('pan-end-touch', {
-      element: document,
-      type: 'touchend',
-      handler: endHandler,
-    });
+    const entries: Array<[string, string, EventListener, boolean?]> = [
+      ['pan-down', 'pointerdown', downHandler],
+      ['pan-move', 'pointermove', moveHandler],
+      ['pan-up', 'pointerup', upHandler],
+      ['pan-click', 'click', clickGuard, true],
+    ];
+    for (const [key, type, handler, capture] of entries) {
+      this.wrapper.addEventListener(type, handler, capture);
+      this.handlers.set(key, { element: this.wrapper, type, handler, capture });
+    }
   }
 
   private handleEventClick(event: TimelineEvent | undefined): void {
@@ -1278,10 +1298,11 @@ class Timeline {
     this.timers.clear();
 
     // Remove event listeners
-    this.handlers.forEach(({ element, type, handler }) => {
-      element.removeEventListener(type, handler);
+    this.handlers.forEach(({ element, type, handler, capture }) => {
+      element.removeEventListener(type, handler, capture);
     });
     this.handlers.clear();
+    this.cancelMomentum?.();
 
     // Disconnect observers
     this.observers.forEach((observer) => observer.disconnect());
