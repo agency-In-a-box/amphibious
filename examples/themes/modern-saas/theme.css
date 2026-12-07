@@ -3,7 +3,7 @@
  * Inspired by HeroHire.ai - Clean, minimal SaaS landing page aesthetic
  *
  * Design Characteristics:
- * - Soft blue primary with light gray backgrounds
+ * - Library orange primary with light gray backgrounds
  * - Generous whitespace and clean typography
  * - Subtle shadows and rounded corners
  * - Pill-shaped badges and buttons
@@ -15,11 +15,9 @@
    ============================================ */
 
 :root {
-  /* Primary Colors - Soft Blue */
-  --color-primary: #3b82f6;
-  --color-primary-hover: #2563eb;
+  /* Primary colour (--color-primary and its hover/active/dark) comes from the library's
+     orange; only the tints below are theme-specific */
   --color-primary-light: #eff6ff;
-  --color-primary-dark: #1d4ed8;
 
   /* Secondary Colors */
   --color-secondary: #64748b;
@@ -971,11 +969,7 @@ body {
    ========================================================================== */
 
 [data-theme="dark"] {
-  --color-primary: #60a5fa;
-  --color-primary-hover: #3b82f6;
-  --color-primary-active: #2563eb;
   --color-primary-light: #1e3a8a;
-  --color-primary-dark: #1e40af;
   --color-secondary: #94a3b8;
   --color-secondary-hover: #64748b;
   --color-background: #0f172a;
@@ -992,11 +986,7 @@ body {
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-primary: #60a5fa;
-    --color-primary-hover: #3b82f6;
-    --color-primary-active: #2563eb;
     --color-primary-light: #1e3a8a;
-    --color-primary-dark: #1e40af;
     --color-secondary: #94a3b8;
     --color-secondary-hover: #64748b;
     --color-background: #0f172a;
