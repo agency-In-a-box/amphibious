@@ -25,6 +25,7 @@
 }
 
 .aiab-timeline-horizontal .aiab-timeline-wrapper {
+  touch-action: pan-y; /* horizontal pan is handled in JS */
   overflow-x: auto;
   overflow-y: hidden;
   max-height: none;
