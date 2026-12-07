@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **modern-saas theme**: removed the blue `--color-primary`, `-hover`, `-active` and `-dark` overrides from `theme.css` and `index-modern.html`. The library's orange always won over them, so they only misdescribed the theme; the README and header comment now say so. Computed colours are identical in light, OS-dark and `data-theme` states. The blue tints (`--color-primary-light`, `--color-background-accent`) are still the theme's own
+
 ## [2.4.0] - 2026-12-07
 
 ### Added

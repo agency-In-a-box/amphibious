@@ -4,7 +4,7 @@ A clean, minimal landing page theme inspired by modern SaaS websites like HeroHi
 
 ## Design Characteristics
 
-- **Soft blue primary color** with light gray backgrounds
+- **Library orange primary color** with light gray backgrounds
 - **Generous whitespace** and clean typography  
 - **Subtle shadows** and rounded corners
 - **Pill-shaped badges** and buttons
@@ -130,8 +130,9 @@ A clean, minimal landing page theme inspired by modern SaaS websites like HeroHi
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `--color-primary` | `#3b82f6` | Primary blue |
-| `--color-primary-hover` | `#2563eb` | Primary hover |
+| `--color-primary` | `#a65e00` | Primary (from the library, not set by this theme) |
+| `--color-primary-hover` | `#945300` | Primary hover (from the library) |
+| `--color-primary-light` | `#eff6ff` | Tinted backgrounds (this theme) |
 | `--color-background` | `#ffffff` | Page background |
 | `--color-background-subtle` | `#f8fafc` | Subtle sections |
 | `--color-text` | `#1e293b` | Body text |
