@@ -262,7 +262,7 @@ GitHub Actions workflow runs on push/PR:
 ```json
 {
   "name": "@agency-in-a-box/amphibious",
-  "version": "2.3.1",
+  "version": "2.4.0",
   "exports": {
     ".": "./dist/amphibious.js",
     "./css": "./dist/amphibious.css",

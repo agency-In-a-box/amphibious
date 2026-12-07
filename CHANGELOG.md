@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-07
+
 ### Added
 
 - **Momentum on the horizontal timeline**: releasing a pan coasts to where the flick was heading, carrying the finger's speed (exponential projection into a critically damped spring). Grabbing a coasting timeline stops it where it is. A press only becomes a pan after 6px, so tapping an event still selects it, and the click that ends a pan no longer selects whatever is under the finger. Respects reduced motion (jumps to the end)
